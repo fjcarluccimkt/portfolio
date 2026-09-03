@@ -716,6 +716,12 @@ function CaseCopywriting({ t }) {
               <div className="result-card" key={i}><div className="result-num">{r.num}</div><div className="result-label">{r.l}</div></div>
             ))}
           </div>
+          <div style={{marginTop:"2rem"}}>
+            <div style={{fontSize:"0.72rem",fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",color:"#C13483",marginBottom:"0.85rem"}}>{t.embedLabel}</div>
+            <div style={{display:"flex",justifyContent:"center"}}>
+              <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7394707278316212224?compact=1" style={{width:"100%",maxWidth:"504px",height:"399px",border:"1px solid rgba(26,26,46,0.1)",borderRadius:"12px"}} frameBorder="0" allowFullScreen title="Carrusel de Pomelli en LinkedIn"></iframe>
+            </div>
+          </div>
           <div className="final-statement" style={{marginTop:"2rem"}}>
             <h3>{t.finalT}</h3>
             <p>{t.finalP}</p>

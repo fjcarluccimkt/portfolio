@@ -210,6 +210,7 @@ export const STR = {
       tag: "COPYWRITING · MULTIREGISTRO",
       h1: "Una voz, muchos registros: copywriting across marcas",
       samplesTitle: "Muestras de copy",
+      embedLabel: "El carrusel, en LinkedIn",
       samples: [
         { quote: "Transparencia obligatoria. La IA entra en una nueva etapa regulatoria.", brand: "Macaque Agency · B2B / IA" },
         { quote: "Apta a crédito. Apta a vos.", brand: "Carlucci Propiedades · Inmobiliaria" },
@@ -240,7 +241,7 @@ export const STR = {
       brands: [
         { icon: "🤖", t: "Macaque Agency", d: "Contenido editorial B2B sobre IA para empresas: concepto y titulares audaces con ganchos en formato pregunta para llevar temas complejos a decisores." },
         { icon: "🏠", t: "Carlucci Propiedades", d: "Copy multirregistro inmobiliario: informativo-local para captar, orientado a conversión para cerrar y optimizado para búsqueda." },
-        { icon: "🎸", t: "Paraleia", d: "Tono de voz y narrativa de marca de una banda indie: copy de redes y lanzamientos con la voz del proyecto." },
+        { icon: "🎸", t: "Paraleia", d: "Gestión de redes sociales de una banda indie: copy de publicaciones y contenido con la voz del proyecto." },
         { icon: "📈", t: "Marca propia (LinkedIn)", d: "Thought leadership sobre marketing e IA: copy que viraliza con firma propia." },
       ],
       featTitle: "La pieza: «Transparencia obligatoria»",
@@ -563,6 +564,7 @@ export const STR = {
       tag: "COPYWRITING · MULTI-REGISTER",
       h1: "One voice, many registers: copywriting across brands",
       samplesTitle: "Copy samples",
+      embedLabel: "The carousel, on LinkedIn",
       samples: [
         { quote: "Transparencia obligatoria. La IA entra en una nueva etapa regulatoria.", brand: "Macaque Agency · B2B / AI" },
         { quote: "Apta a crédito. Apta a vos.", brand: "Carlucci Propiedades · Real estate" },
@@ -593,7 +595,7 @@ export const STR = {
       brands: [
         { icon: "🤖", t: "Macaque Agency", d: "B2B editorial content on AI for companies: concept and bold, question-led headlines that bring complex topics to decision-makers." },
         { icon: "🏠", t: "Carlucci Propiedades", d: "Multi-register real-estate copy: informational-local to capture, conversion-oriented to close, and search-optimized." },
-        { icon: "🎸", t: "Paraleia", d: "Tone of voice and brand narrative for an indie band: social and launch copy in the project's voice." },
+        { icon: "🎸", t: "Paraleia", d: "Social media management for an indie band: post copy and content in the project's voice." },
         { icon: "📈", t: "Own brand (LinkedIn)", d: "Thought leadership on marketing and AI: copy that goes viral under my own name." },
       ],
       featTitle: "The piece: \"Mandatory transparency\"",

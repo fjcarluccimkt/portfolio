@@ -161,6 +161,9 @@ export const STR = {
     caseCarlucciSeo: {
       tag: "SEO Técnico · GEO · Contenido",
       h1: "De la búsqueda a la respuesta: SEO técnico, GEO y copy para Carlucci Propiedades",
+      schemaLabel: "Schema JSON-LD en producción (extracto)",
+      gscLabel: "Rendimiento en Google Search Console",
+      gscCaption: "Impresiones y clics de búsqueda orgánica (may. 2025 – ago. 2026): tendencia de crecimiento sostenido, posición media 6,4.",
       desc: "Datos estructurados, contenido en formato respuesta y un sistema de producción asistido por IA para que una inmobiliaria local no solo aparezca en Google, sino que sea la fuente que buscadores y motores de IA eligen citar.",
       meta: [
         { label: "Proyecto", value: "Carlucci Propiedades" },
@@ -206,6 +209,12 @@ export const STR = {
     caseCopywriting: {
       tag: "COPYWRITING · MULTIREGISTRO",
       h1: "Una voz, muchos registros: copywriting across marcas",
+      samplesTitle: "Muestras de copy",
+      samples: [
+        { quote: "Transparencia obligatoria. La IA entra en una nueva etapa regulatoria.", brand: "Macaque Agency · B2B / IA" },
+        { quote: "Apta a crédito. Apta a vos.", brand: "Carlucci Propiedades · Inmobiliaria" },
+        { quote: "Quizás no queremos amor: queremos atención. Y la IA lo entendió a la perfección.", brand: "Marca propia · LinkedIn" },
+      ],
       desc: "Del B2B técnico de IA a la cultura indie: concepto, tono de voz y adaptación por canal para que cada mensaje suene a su marca y conecte con su audiencia.",
       meta: [
         { label: "Ámbito", value: "Macaque · Carlucci · Paraleia · Marca propia" },
@@ -505,6 +514,9 @@ export const STR = {
     caseCarlucciSeo: {
       tag: "Technical SEO · GEO · Content",
       h1: "From search to answer: technical SEO, GEO and copy for Carlucci Propiedades",
+      schemaLabel: "JSON-LD structured data in production (excerpt)",
+      gscLabel: "Google Search Console performance",
+      gscCaption: "Organic search impressions and clicks (May 2025 – Aug 2026): sustained growth trend, average position 6.4.",
       desc: "Structured data, answer-first content and an AI-assisted production system so a local real estate brand doesn't just show up on Google — it becomes the source search engines and AI models choose to cite.",
       meta: [
         { label: "Project", value: "Carlucci Propiedades" },
@@ -550,6 +562,12 @@ export const STR = {
     caseCopywriting: {
       tag: "COPYWRITING · MULTI-REGISTER",
       h1: "One voice, many registers: copywriting across brands",
+      samplesTitle: "Copy samples",
+      samples: [
+        { quote: "Transparencia obligatoria. La IA entra en una nueva etapa regulatoria.", brand: "Macaque Agency · B2B / AI" },
+        { quote: "Apta a crédito. Apta a vos.", brand: "Carlucci Propiedades · Real estate" },
+        { quote: "Quizás no queremos amor: queremos atención. Y la IA lo entendió a la perfección.", brand: "Own brand · LinkedIn" },
+      ],
       desc: "From technical B2B AI to indie culture: concept, tone of voice and channel adaptation so each message sounds like its brand and connects with its audience.",
       meta: [
         { label: "Scope", value: "Macaque · Carlucci · Paraleia · Own brand" },

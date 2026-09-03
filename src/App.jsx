@@ -12,6 +12,7 @@ import contenido1 from './assets/contenido-1.mp4';
 import contenido2 from './assets/contenido-2.mp4';
 import fachadaAntes from './assets/fachada-antes.webp';
 import fachadaDespues from './assets/fachada-despues.webp';
+import imgGscCarlucci from './assets/gsc-carlucci.webp';
 
 const styles = `
 
@@ -603,6 +604,17 @@ function CaseCarlucciSeo({ t }) {
         <div className="cs-section">
           <h2>{t.processTitle}</h2>
           <div className="process-step"><div className="step-num">1</div><div className="step-body"><h3>{t.step1T}</h3><p>{t.step1P}</p></div></div>
+          <div style={{marginTop:"1.25rem"}}>
+            <div style={{fontSize:"0.72rem",fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",color:"#7A2CA4",marginBottom:"0.6rem"}}>{t.schemaLabel}</div>
+            <pre style={{background:"#1A1A2E",color:"#E8E8F0",borderRadius:"12px",padding:"1.25rem",overflowX:"auto",fontSize:"0.8rem",lineHeight:1.55,margin:0,fontFamily:"ui-monospace, SFMono-Regular, Menlo, monospace"}}><code>{`{
+  "@context": "https://schema.org",
+  "@type": "RealEstateAgent",
+  "name": "Carlucci Propiedades",
+  "url": "https://icarlucci.com.ar",
+  "areaServed": ["Ituzaingó", "Castelar", "Morón"],
+  "knowsAbout": ["tasación", "venta", "alquiler"]
+}`}</code></pre>
+          </div>
           <div className="process-step" style={{marginTop:"2rem"}}><div className="step-num">2</div><div className="step-body"><h3>{t.step2T}</h3><p>{t.step2P}</p></div></div>
           <div className="actions-grid">
             {t.actions.map((a,i)=>(
@@ -617,6 +629,11 @@ function CaseCarlucciSeo({ t }) {
             {t.results.map((r,i)=>(
               <div className="result-card" key={i}><div className="result-num">{r.num}</div><div className="result-label">{r.l}</div></div>
             ))}
+          </div>
+          <div style={{marginTop:"2rem"}}>
+            <div style={{fontSize:"0.72rem",fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",color:"#7A2CA4",marginBottom:"0.6rem"}}>{t.gscLabel}</div>
+            <img src={imgGscCarlucci} alt="Google Search Console — Carlucci Propiedades" loading="lazy" decoding="async" style={{width:"100%",height:"auto",borderRadius:"12px",border:"1px solid #eee",display:"block"}}/>
+            <p style={{fontSize:"0.85rem",color:"#666",marginTop:"0.6rem",lineHeight:1.5}}>{t.gscCaption}</p>
           </div>
           <div className="final-statement" style={{marginTop:"2rem"}}>
             <h3>{t.proofT}</h3>
@@ -672,6 +689,17 @@ function CaseCopywriting({ t }) {
           <div className="goals-grid">
             {t.brands.map((g,i)=>(
               <div className="goal-card" key={i}><div className="goal-icon" aria-hidden="true">{g.icon}</div><div className="goal-title">{g.t}</div><div className="goal-desc">{g.d}</div></div>
+            ))}
+          </div>
+        </div>
+        <div className="cs-section">
+          <h2>{t.samplesTitle}</h2>
+          <div style={{display:"grid",gap:"1.25rem",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))",marginTop:"1.5rem"}}>
+            {t.samples.map((s,i)=>(
+              <blockquote key={i} style={{margin:0,background:"#fff",border:"1px solid rgba(26,26,46,0.08)",borderLeft:"4px solid #C13483",borderRadius:"14px",padding:"1.5rem"}}>
+                <p style={{fontFamily:"'Baloo 2', sans-serif",fontSize:"1.1rem",fontWeight:700,lineHeight:1.35,color:"#1A1A2E",margin:"0 0 0.9rem"}}>“{s.quote}”</p>
+                <footer style={{fontSize:"0.72rem",fontWeight:700,letterSpacing:"0.08em",textTransform:"uppercase",color:"#C13483"}}>{s.brand}</footer>
+              </blockquote>
             ))}
           </div>
         </div>

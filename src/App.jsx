@@ -695,12 +695,13 @@ function CaseCopywriting({ t }) {
         </div>
         <div className="cs-section">
           <h2>{t.samplesTitle}</h2>
-          <div style={{display:"grid",gap:"1.25rem",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))",marginTop:"1.5rem"}}>
+          <div style={{display:"grid",gap:"1.5rem",gridTemplateColumns:"repeat(auto-fit,minmax(250px,1fr))",marginTop:"1.75rem"}}>
             {t.samples.map((s,i)=>(
-              <blockquote key={i} style={{margin:0,background:"#fff",border:"1px solid rgba(26,26,46,0.08)",borderLeft:"4px solid #C13483",borderRadius:"14px",padding:"1.5rem"}}>
-                <p style={{fontFamily:"'Baloo 2', sans-serif",fontSize:"1.1rem",fontWeight:700,lineHeight:1.35,color:"#1A1A2E",margin:"0 0 0.9rem"}}>“{s.quote}”</p>
-                <footer style={{fontSize:"0.72rem",fontWeight:700,letterSpacing:"0.08em",textTransform:"uppercase",color:"#C13483"}}>{s.brand}</footer>
-              </blockquote>
+              <div key={i} style={{display:"flex",flexDirection:"column",background:"#fff",border:"1px solid rgba(26,26,46,0.08)",borderTop:"3px solid #C13483",borderRadius:"16px",padding:"1.75rem",boxShadow:"0 10px 30px rgba(68,49,154,0.06)"}}>
+                <div aria-hidden="true" style={{fontFamily:"'Baloo 2', sans-serif",fontSize:"3rem",lineHeight:0.7,color:"#C13483",marginBottom:"0.4rem"}}>“</div>
+                <p style={{fontFamily:"'Baloo 2', sans-serif",fontSize:"1.2rem",fontWeight:700,lineHeight:1.4,color:"#1A1A2E",margin:"0 0 1.25rem",flex:"1 0 auto"}}>{s.quote}</p>
+                <div style={{fontSize:"0.7rem",fontWeight:800,letterSpacing:"0.1em",textTransform:"uppercase",color:"#C13483",background:"transparent",borderTop:"1px solid rgba(26,26,46,0.08)",paddingTop:"0.85rem"}}>{s.brand}</div>
+              </div>
             ))}
           </div>
         </div>

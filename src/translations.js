@@ -48,7 +48,7 @@ export const STR = {
         },
         copywriting: {
           tag: "Copywriting · Multiregistro",
-          title: "Una voz, muchos registros: copywriting across marcas",
+          title: "Cambiar de voz sin perder la propia",
           desc: "Del B2B técnico de IA a la cultura indie: concepto, tono de voz y adaptación por canal para cuatro marcas, con la viralidad como prueba.",
           metrics: [{ num: "4", l: "Registros" }, { num: "342", l: "Reacciones (Pomelli)" }],
         },
@@ -208,7 +208,7 @@ export const STR = {
     },
     caseCopywriting: {
       tag: "COPYWRITING · MULTIREGISTRO",
-      h1: "Una voz, muchos registros: copywriting across marcas",
+      h1: "Cambiar de voz sin perder la propia",
       samplesTitle: "Muestras de copy",
       embedLabel: "El carrusel, en LinkedIn",
       embedTitle: "POMELLI, la nueva IA de Google",
@@ -405,7 +405,7 @@ export const STR = {
         },
         copywriting: {
           tag: "Copywriting · Multi-register",
-          title: "One voice, many registers: copywriting across brands",
+          title: "Switching voice without losing my own",
           desc: "From technical B2B AI to indie culture: concept, tone of voice and channel adaptation across four brands — with virality as proof.",
           metrics: [{ num: "4", l: "Registers" }, { num: "342", l: "Reactions (Pomelli)" }],
         },
@@ -565,7 +565,7 @@ export const STR = {
     },
     caseCopywriting: {
       tag: "COPYWRITING · MULTI-REGISTER",
-      h1: "One voice, many registers: copywriting across brands",
+      h1: "Switching voice without losing my own",
       samplesTitle: "Copy samples",
       embedLabel: "The carousel, on LinkedIn",
       embedTitle: "POMELLI, Google's new AI",

@@ -211,6 +211,9 @@ export const STR = {
       h1: "Una voz, muchos registros: copywriting across marcas",
       samplesTitle: "Muestras de copy",
       embedLabel: "El carrusel, en LinkedIn",
+      embedTitle: "POMELLI, la nueva IA de Google",
+      embedDesc: "Carrusel de 6 páginas · copy y guion propios.",
+      embedCta: "342 reacciones · 22 comentarios · 87 compartidos · Ver en LinkedIn →",
       samples: [
         { quote: "Transparencia obligatoria. La IA entra en una nueva etapa regulatoria.", brand: "Macaque Agency · B2B / IA" },
         { quote: "Apta a crédito. Apta a vos.", brand: "Carlucci Propiedades · Inmobiliaria" },
@@ -565,6 +568,9 @@ export const STR = {
       h1: "One voice, many registers: copywriting across brands",
       samplesTitle: "Copy samples",
       embedLabel: "The carousel, on LinkedIn",
+      embedTitle: "POMELLI, Google's new AI",
+      embedDesc: "6-slide carousel · own copy and script.",
+      embedCta: "342 reactions · 22 comments · 87 shares · View on LinkedIn →",
       samples: [
         { quote: "Transparencia obligatoria. La IA entra en una nueva etapa regulatoria.", brand: "Macaque Agency · B2B / AI" },
         { quote: "Apta a crédito. Apta a vos.", brand: "Carlucci Propiedades · Real estate" },

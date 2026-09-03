@@ -13,6 +13,7 @@ import contenido2 from './assets/contenido-2.mp4';
 import fachadaAntes from './assets/fachada-antes.webp';
 import fachadaDespues from './assets/fachada-despues.webp';
 import imgGscCarlucci from './assets/gsc-carlucci.webp';
+import imgPomelli from './assets/pomelli-carrusel.webp';
 
 const styles = `
 
@@ -718,9 +719,14 @@ function CaseCopywriting({ t }) {
           </div>
           <div style={{marginTop:"2rem"}}>
             <div style={{fontSize:"0.72rem",fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",color:"#C13483",marginBottom:"0.85rem"}}>{t.embedLabel}</div>
-            <div style={{display:"flex",justifyContent:"center"}}>
-              <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7394707278316212224?compact=1" style={{width:"100%",maxWidth:"504px",height:"399px",border:"1px solid rgba(26,26,46,0.1)",borderRadius:"12px"}} frameBorder="0" allowFullScreen title="Carrusel de Pomelli en LinkedIn"></iframe>
-            </div>
+            <a href="https://www.linkedin.com/feed/update/urn:li:activity:7394707279264018432" target="_blank" rel="noreferrer" style={{display:"flex",gap:"1.25rem",alignItems:"center",background:"#fff",border:"1px solid rgba(26,26,46,0.1)",borderRadius:"14px",padding:"1rem",textDecoration:"none",color:"inherit",maxWidth:"560px"}}>
+              <img src={imgPomelli} alt="Carrusel POMELLI en LinkedIn" width="662" height="854" loading="lazy" decoding="async" style={{width:"116px",height:"auto",borderRadius:"10px",flex:"0 0 auto"}}/>
+              <div>
+                <div style={{fontFamily:"'Nunito', sans-serif",fontWeight:800,fontSize:"1rem",color:"#1A1A2E",marginBottom:"0.35rem"}}>{t.embedTitle}</div>
+                <div style={{fontSize:"0.85rem",color:"#555",lineHeight:1.5,marginBottom:"0.5rem"}}>{t.embedDesc}</div>
+                <div style={{fontSize:"0.8rem",fontWeight:700,color:"#C13483"}}>{t.embedCta}</div>
+              </div>
+            </a>
           </div>
           <div className="final-statement" style={{marginTop:"2rem"}}>
             <h3>{t.finalT}</h3>

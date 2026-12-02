@@ -276,6 +276,7 @@ const styles = `
   .tool-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
   .tool-name { font-family: 'Nunito', sans-serif; font-size: 0.85rem; font-weight: 700; color: #1A1A2E; margin-bottom: 0.2rem; }
   .tool-use { font-size: 0.75rem; color: #888; font-weight: 400; }
+  .results-grid-3 { grid-template-columns: repeat(auto-fit, minmax(220px,1fr)) !important; }
   .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 1.25rem; margin-top: 1.5rem; }
   .result-card { background: linear-gradient(135deg, #1A1A2E, #44319A); border-radius: 20px; padding: 1.75rem 1.5rem; text-align: center; border: 1px solid rgba(255,255,255,0.08); transition: transform 0.2s, box-shadow 0.2s; }
   .result-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(68,49,154,0.3); }
@@ -626,7 +627,7 @@ function CaseCarlucciSeo({ t }) {
         </div>
         <div className="cs-section">
           <h2>{t.resultsTitle}</h2>
-          <div className="results-grid">
+          <div className="results-grid results-grid-3">
             {t.results.map((r,i)=>(
               <div className="result-card" key={i}><div className="result-num">{r.num}</div><div className="result-label">{r.l}</div></div>
             ))}

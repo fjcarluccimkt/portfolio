@@ -30,8 +30,8 @@ export const STR = {
         },
         carlucci: {
           tag: "Real Estate · SEO/GEO · IA aplicada",
-          title: "De inmobiliaria tradicional a fuente que Google cita",
-          desc: "Rebranding, SEO técnico, GEO y un sistema de contenido asistido por IA para una inmobiliaria fundada en 1978: hoy es la fuente que Google y su Modo IA citan en su zona.",
+          title: "De inmobiliaria tradicional a fuente citada por Google",
+          desc: "Rebranding, SEO técnico, GEO y un sistema de contenido asistido por IA para una inmobiliaria fundada en 1978: hoy es una fuente citada por Google y su Modo IA en su zona.",
           metrics: [{ num: "968\u00A0mil", l: "Impresiones / 12 meses" }, { num: "10 de 19", l: "Respuestas de IA que la citan" }],
         },
         batech: {
@@ -103,7 +103,7 @@ export const STR = {
     },
     caseCarlucci: {
       tag: "Real Estate · SEO/GEO · IA aplicada",
-      h1: "De inmobiliaria tradicional a fuente que Google cita: la evolución digital de Carlucci Propiedades",
+      h1: "De inmobiliaria tradicional a fuente citada por Google: la evolución digital de Carlucci Propiedades",
       desc: "Rebranding, SEO técnico, contenido en formato respuesta y un sistema de producción asistido por IA para que una inmobiliaria fundada en 1978 no solo aparezca en Google, sino que sea la fuente que buscadores y motores de IA eligen citar.",
       meta: [
         { label: "Proyecto", value: "Carlucci Propiedades" },

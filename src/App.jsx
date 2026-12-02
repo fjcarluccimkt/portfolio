@@ -531,81 +531,6 @@ function CaseCarlucci({ t }) {
             <div className="logo-box"><div className="logo-box-label">{t.officeAfter}</div><img src={fachadaDespues} loading="lazy" decoding="async" width="800" height="600" alt="Fachada renovada de Carlucci Propiedades" style={{width:"100%",maxWidth:"340px",height:"auto",borderRadius:"10px"}}/></div>
           </div>
           <div className="process-step" style={{marginTop:"2rem"}}><div className="step-num">2</div><div className="step-body"><h3>{t.step2T}</h3><p>{t.step2P}</p></div></div>
-          <div className="actions-grid">
-            {t.actions.map((a,i)=>(
-              <div className="action-item" key={i}><span className="action-dot"/>{a}</div>
-            ))}
-          </div>
-          <div className="process-step" style={{marginTop:"2rem"}}><div className="step-num">3</div><div className="step-body"><h3>{t.step3T}</h3><p>{t.step3P}</p></div></div>
-          <div className="video-block" style={{marginTop:"2rem"}}>
-            <div className="video-label">{t.contentLabel}</div>
-            <div style={{display:"flex",gap:"1rem",justifyContent:"center",flexWrap:"wrap",marginTop:"0.75rem"}}>
-              <AutoVideo src={contenido1} width="368" height="660" aria-label={t.contentCaption} style={{width:"min(260px, 45%)",height:"auto",borderRadius:"14px",display:"block"}}/>
-              <AutoVideo src={contenido2} width="296" height="526" aria-label={t.contentCaption} style={{width:"min(260px, 45%)",height:"auto",borderRadius:"14px",display:"block"}}/>
-            </div>
-            <p style={{fontSize:"0.85rem",color:"rgba(255,255,255,0.85)",marginTop:"0.75rem",lineHeight:1.5}}>{t.contentCaption}</p>
-          </div>
-        </div>
-        <div className="cs-section">
-          <h2>{t.resultsTitle}</h2>
-          <div className="results-grid">
-            {t.results.map((r,i)=>(
-              <div className="result-card" key={i}><div className="result-num">{r.num}</div><div className="result-label">{r.l}</div></div>
-            ))}
-          </div>
-          <div className="video-block" style={{marginTop:"2rem"}}>
-            <div className="video-label">{t.serpLabel}</div>
-            <AutoVideo src={serpVideo} width="768" height="432" aria-label={t.serpCaption} style={{width:"100%",height:"auto",borderRadius:"14px",display:"block",border:"1px solid #eee"}}/>
-            <p style={{fontSize:"0.85rem",color:"rgba(255,255,255,0.85)",marginTop:"0.6rem",lineHeight:1.5}}>{t.serpCaption}</p>
-          </div>
-          <div className="final-statement" style={{marginTop:"2rem"}}>
-            <h3>{t.finalT}</h3>
-            <p>{t.finalP}</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function CaseCarlucciSeo({ t }) {
-  return (
-    <div className="case-page">
-      <div className="case-hero" style={{ background: "linear-gradient(160deg, #44319A 0%, #7A2CA4 45%, #C13483 100%)" }}>
-        <div className="case-hero-blob" style={{width:"400px",height:"400px",background:"#7A2CA4",top:"-100px",right:"-80px"}}/>
-        <div className="case-hero-blob" style={{width:"300px",height:"300px",background:"#C13483",bottom:"-60px",left:"10%"}}/>
-        <div className="case-hero-inner">
-          <div className="case-tag" style={{ marginBottom: "1.25rem", background: "rgba(255,255,255,0.16)", color: "#fff" }}>{t.tag}</div>
-          <h1>{t.h1}</h1>
-          <p className="case-hero-desc">{t.desc}</p>
-          <div className="case-hero-meta">
-            {t.meta.map((m, i) => (
-              <div className="case-meta-item" key={i}><div className="case-meta-label">{m.label}</div><div className="case-meta-value">{m.value}</div></div>
-            ))}
-          </div>
-        </div>
-      </div>
-      <div className="case-content">
-        <div className="cs-section">
-          <h2>{t.contextTitle}</h2>
-          <p>{t.contextP}</p>
-          <div className="problems-grid">
-            {t.problems.map((p, i) => (
-              <div className="problem-item" key={i}><span className="problem-icon" aria-hidden="true">✗</span><span className="problem-text">{p}</span></div>
-            ))}
-          </div>
-        </div>
-        <div className="cs-section">
-          <h2>{t.goalsTitle}</h2>
-          <div className="goals-grid">
-            {t.goals.map((g,i)=>(
-              <div className="goal-card" key={i}><div className="goal-icon" aria-hidden="true">{g.icon}</div><div className="goal-title">{g.t}</div><div className="goal-desc">{g.d}</div></div>
-            ))}
-          </div>
-        </div>
-        <div className="cs-section">
-          <h2>{t.processTitle}</h2>
-          <div className="process-step"><div className="step-num">1</div><div className="step-body"><h3>{t.step1T}</h3><p>{t.step1P}</p></div></div>
           <div style={{marginTop:"1.25rem"}}>
             <div style={{fontSize:"0.72rem",fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",color:"#7A2CA4",marginBottom:"0.6rem"}}>{t.schemaLabel}</div>
             <pre style={{background:"#1A1A2E",color:"#E8E8F0",borderRadius:"12px",padding:"1.25rem",overflowX:"auto",fontSize:"0.8rem",lineHeight:1.55,margin:0,fontFamily:"ui-monospace, SFMono-Regular, Menlo, monospace"}}><code>{`{
@@ -617,13 +542,21 @@ function CaseCarlucciSeo({ t }) {
   "knowsAbout": ["tasación", "venta", "alquiler"]
 }`}</code></pre>
           </div>
-          <div className="process-step" style={{marginTop:"2rem"}}><div className="step-num">2</div><div className="step-body"><h3>{t.step2T}</h3><p>{t.step2P}</p></div></div>
+          <div className="process-step" style={{marginTop:"2rem"}}><div className="step-num">3</div><div className="step-body"><h3>{t.step3T}</h3><p>{t.step3P}</p></div></div>
           <div className="actions-grid">
             {t.actions.map((a,i)=>(
               <div className="action-item" key={i}><span className="action-dot"/>{a}</div>
             ))}
           </div>
-          <div className="process-step" style={{marginTop:"2rem"}}><div className="step-num">3</div><div className="step-body"><h3>{t.step3T}</h3><p>{t.step3P}</p></div></div>
+          <div className="process-step" style={{marginTop:"2rem"}}><div className="step-num">4</div><div className="step-body"><h3>{t.step4T}</h3><p>{t.step4P}</p></div></div>
+          <div className="video-block" style={{marginTop:"2rem"}}>
+            <div className="video-label">{t.contentLabel}</div>
+            <div style={{display:"flex",gap:"1rem",justifyContent:"center",flexWrap:"wrap",marginTop:"0.75rem"}}>
+              <AutoVideo src={contenido1} width="368" height="660" aria-label={t.contentCaption} style={{width:"min(260px, 45%)",height:"auto",borderRadius:"14px",display:"block"}}/>
+              <AutoVideo src={contenido2} width="296" height="526" aria-label={t.contentCaption} style={{width:"min(260px, 45%)",height:"auto",borderRadius:"14px",display:"block"}}/>
+            </div>
+            <p style={{fontSize:"0.85rem",color:"rgba(255,255,255,0.85)",marginTop:"0.75rem",lineHeight:1.5}}>{t.contentCaption}</p>
+          </div>
         </div>
         <div className="cs-section">
           <h2>{t.resultsTitle}</h2>
@@ -631,6 +564,11 @@ function CaseCarlucciSeo({ t }) {
             {t.results.map((r,i)=>(
               <div className="result-card" key={i}><div className="result-num">{r.num}</div><div className="result-label">{r.l}</div></div>
             ))}
+          </div>
+          <div className="video-block" style={{marginTop:"2rem"}}>
+            <div className="video-label">{t.serpLabel}</div>
+            <AutoVideo src={serpVideo} width="768" height="432" aria-label={t.serpCaption} style={{width:"100%",height:"auto",borderRadius:"14px",display:"block",border:"1px solid #eee"}}/>
+            <p style={{fontSize:"0.85rem",color:"rgba(255,255,255,0.85)",marginTop:"0.6rem",lineHeight:1.5}}>{t.serpCaption}</p>
           </div>
           <div style={{marginTop:"2rem"}}>
             <div style={{fontSize:"0.72rem",fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",color:"#7A2CA4",marginBottom:"0.6rem"}}>{t.gscLabel}</div>
@@ -898,10 +836,12 @@ function CasePromptDay({ t }) {
 }
 
 export default function Portfolio() {
-  const CASE_IDS = ["carlucci", "carluccigeo", "batech", "promptday", "copywriting"];
+  const CASE_IDS = ["carlucci", "batech", "promptday", "copywriting"];
+  const CASE_ALIASES = { carluccigeo: "carlucci" };
   const POST_SLUGS = POSTS.map(p => p.slug);
   const routeFromHash = () => {
     const h = window.location.hash.replace(/^#\/?/, "");
+    if (CASE_ALIASES[h]) return CASE_ALIASES[h];
     if (CASE_IDS.includes(h)) return h;
     const bm = h.match(/^blog\/(.+)$/);
     if (bm && POST_SLUGS.includes(bm[1])) return "post:" + bm[1];
@@ -946,7 +886,7 @@ export default function Portfolio() {
 
   useEffect(() => {
     const base = "Francisco Carlucci · Digital Content Strategist";
-    const caseTitles = { carlucci: t.caseCarlucci.h1, carluccigeo: t.caseCarlucciSeo.h1, batech: t.caseBatech.h1, promptday: t.casePromptday.h1, copywriting: t.caseCopywriting.h1 };
+    const caseTitles = { carlucci: t.caseCarlucci.h1, batech: t.caseBatech.h1, promptday: t.casePromptday.h1, copywriting: t.caseCopywriting.h1 };
     let title = base;
     if (page.startsWith("post:")) {
       const p = POSTS.find(x => x.slug === page.slice(5));
@@ -975,17 +915,15 @@ export default function Portfolio() {
   const caseIllustrations = {
     promptday: <CaseImage src={imgCasePromptday} alt="AI PrompT Day 2026 Barcelona" accent="#F5A623" position="center center"/>,
     carlucci: <CaseImage src={IMG_CARLUCCI} alt="Carlucci Propiedades web" accent="#E05453"/>,
-    carluccigeo: <div style={{width:"100%",height:"100%",minHeight:"340px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:"0.85rem",background:"linear-gradient(135deg,#44319A,#7A2CA4 55%,#C13483)"}}><div style={{fontSize:"4.5rem",lineHeight:1}} aria-hidden="true">🔍</div><div style={{fontFamily:"'Nunito',sans-serif",fontWeight:800,letterSpacing:"0.14em",fontSize:"0.8rem",color:"rgba(255,255,255,0.92)",textTransform:"uppercase"}}>SEO · GEO</div></div>,
     copywriting: <div style={{width:"100%",height:"100%",minHeight:"340px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:"0.85rem",background:"linear-gradient(135deg,#C13483,#7A2CA4 55%,#44319A)"}}><div style={{fontSize:"4.5rem",lineHeight:1}} aria-hidden="true">✍️</div><div style={{fontFamily:"'Nunito',sans-serif",fontWeight:800,letterSpacing:"0.14em",fontSize:"0.8rem",color:"rgba(255,255,255,0.92)",textTransform:"uppercase"}}>COPY</div></div>,
     batech: <CaseImage src={IMG_BATECH} alt="BATECH Digital Marketing Plan" accent="#7A2CA4"/>,
   };
-  const caseTagClasses = { promptday: "tag-event", carlucci: "tag-real-estate", carluccigeo: "tag-marketing", batech: "tag-marketing", copywriting: "tag-marketing" };
+  const caseTagClasses = { promptday: "tag-event", carlucci: "tag-real-estate", batech: "tag-marketing", copywriting: "tag-marketing" };
   const caseOrder = [
-    { id: "promptday", reverse: false },
-    { id: "carlucci", reverse: true },
-    { id: "carluccigeo", reverse: false },
-    { id: "batech", reverse: true },
-    { id: "copywriting", reverse: false },
+    { id: "carlucci", reverse: false },
+    { id: "promptday", reverse: true },
+    { id: "batech", reverse: false },
+    { id: "copywriting", reverse: true },
   ];
   const cases = caseOrder.map(({ id, reverse }) => ({
     id, reverse,
@@ -997,7 +935,6 @@ export default function Portfolio() {
   const navProps = { onGoHome: goHome, scrolled, t, lang, setLang };
 
   if (page === "carlucci") return (<><style>{styles}</style><NavBar {...navProps}/><main id="contenido" tabIndex={-1}><CaseCarlucci t={t.caseCarlucci}/></main><Footer/></>);
-  if (page === "carluccigeo") return (<><style>{styles}</style><NavBar {...navProps}/><main id="contenido" tabIndex={-1}><CaseCarlucciSeo t={t.caseCarlucciSeo}/></main><Footer/></>);
   if (page === "copywriting") return (<><style>{styles}</style><NavBar {...navProps}/><main id="contenido" tabIndex={-1}><CaseCopywriting t={t.caseCopywriting}/></main><Footer/></>);
   if (page === "batech") return (<><style>{styles}</style><NavBar {...navProps}/><main id="contenido" tabIndex={-1}><CaseBatech t={t.caseBatech}/></main><Footer/></>);
   if (page === "promptday") return (<><style>{styles}</style><NavBar {...navProps}/><main id="contenido" tabIndex={-1}><CasePromptDay t={t.casePromptday}/></main><Footer/></>);

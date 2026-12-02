@@ -324,13 +324,6 @@ const styles = `
   @keyframes aiBlink { 50% { opacity: 0; } }
   @keyframes aiDot { 0%,100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(-4px); opacity: 1; } }
   @keyframes aiPing { 0% { box-shadow: 0 0 0 0 rgba(224,84,83,0.55); } 100% { box-shadow: 0 0 0 14px rgba(224,84,83,0); } }
-  .learn-list { display: grid; gap: 1.5rem; }
-  .learn-item { border-left: 3px solid #C13483; padding: 0.1rem 0 0.1rem 1.25rem; }
-  .learn-item h3 { font-family: 'Nunito', sans-serif; font-size: 1.02rem; font-weight: 800; color: #1A1A2E; margin-bottom: 0.4rem; }
-  .learn-item p { font-size: 0.95rem; line-height: 1.7; color: #4a4a60; }
-  .learn-next { margin-top: 2rem; background: #F3F1F8; border-radius: 16px; padding: 1.4rem 1.5rem; }
-  .learn-next h3 { font-family: 'Nunito', sans-serif; font-size: 0.95rem; font-weight: 800; color: #7A2CA4; margin-bottom: 0.4rem; }
-  .learn-next p { font-size: 0.95rem; line-height: 1.7; color: #1A1A2E; }
   @media (max-width: 900px) { .case-hero-inner.has-demo { grid-template-columns: 1fr; gap: 2.25rem; } }
   @media (max-width: 768px) {
     nav { padding: 1rem 1.5rem; }
@@ -704,15 +697,6 @@ function CaseCarlucci({ t }) {
             <h3>{t.finalT}</h3>
             <p>{t.finalP}</p>
           </div>
-        </div>
-        <div className="cs-section">
-          <h2>{t.learnTitle}</h2>
-          <div className="learn-list">
-            {t.learnings.map((l,i)=>(
-              <div className="learn-item" key={i}><h3>{l.t}</h3><p>{l.d}</p></div>
-            ))}
-          </div>
-          <div className="learn-next"><h3>{t.nextT}</h3><p>{t.nextP}</p></div>
         </div>
       </div>
     </div>

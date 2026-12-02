@@ -44,7 +44,7 @@ export const STR = {
           tag: "IA aplicada · Sistemas de contenido",
           title: "Un equipo de contenido hecho de skills",
           desc: "Nueve skills propias que investigan, planifican, producen y miden contenido para varias marcas, con verificación y revisión humana en cada paso.",
-          metrics: [{ num: "9", l: "Skills propias" }, { num: "138\u00A0mil", l: "Visualizaciones de un carrusel" }],
+          metrics: [{ num: "9", l: "Skills propias" }, { num: "444\u00A0mil", l: "Visualizaciones de una serie" }],
         },
         copywriting: {
           tag: "Copywriting · Multiregistro",
@@ -218,7 +218,7 @@ export const STR = {
       pipeline: [
         { stage: "Investigar", skills: [
           { n: "Radar de mercado", b: "Carlucci", d: "Noticias semanales del sector convertidas en ideas de contenido con ángulo local." },
-          { n: "Historiador del Oeste", b: "Carlucci", d: "Historias verificables de Ituzaingó, Castelar y Morón para carruseles y reels." },
+          { n: "Historiador del Oeste", b: "Carlucci", d: "Historias verificables de Ituzaingó, Castelar y Morón para carruseles y reels. Logran una mediana de visualizaciones 3,8 veces mayor que una ficha de propiedad." },
         ]},
         { stage: "Planificar", skills: [
           { n: "Calendario mensual", b: "Carlucci", d: "De 16 a 20 publicaciones al mes, con el mix y los horarios que mejor rinden." },
@@ -240,9 +240,9 @@ export const STR = {
       resultsTitle: "Resultados",
       results: [
         { num: "9", l: "Skills propias en uso" },
-        { num: "138\u00A0mil", l: "Visualizaciones del carrusel sobre Morón, con 3.776 veces compartido" },
-        { num: "10 de 10", l: "Los diez posts más vistos de @carlucciprop son Historias del Oeste" },
-        { num: "16–20", l: "Publicaciones al mes planificadas para Carlucci" },
+        { num: "444\u00A0mil", l: "Visualizaciones de las Historias del Oeste en Instagram desde sept. 2025 (24 publicaciones)" },
+        { num: "62%", l: "De las visualizaciones de la cuenta, con menos del 15% de las publicaciones" },
+        { num: "8.109", l: "Veces compartidas, frente a 504 en las 130 fichas de propiedades del mismo período" },
         { num: "4", l: "Canales adaptados desde un mismo tema (Punt de Vista)" },
         { num: "0", l: "Piezas publicadas o mails enviados sin revisión humana" },
       ],
@@ -444,7 +444,7 @@ export const STR = {
           tag: "Applied AI · Content systems",
           title: "A content team made of skills",
           desc: "Nine custom skills that research, plan, produce and measure content for several brands, with verification and human review at every step.",
-          metrics: [{ num: "9", l: "Custom skills" }, { num: "138k", l: "Views on one carousel" }],
+          metrics: [{ num: "9", l: "Custom skills" }, { num: "444k", l: "Views on one series" }],
         },
         copywriting: {
           tag: "Copywriting · Multi-register",
@@ -618,7 +618,7 @@ export const STR = {
       pipeline: [
         { stage: "Research", skills: [
           { n: "Market radar", b: "Carlucci", d: "Weekly industry news turned into content ideas with a local angle." },
-          { n: "West-side historian", b: "Carlucci", d: "Verifiable local stories from Ituzaingó, Castelar and Morón for carousels and reels." },
+          { n: "West-side historian", b: "Carlucci", d: "Verifiable local stories from Ituzaingó, Castelar and Morón for carousels and reels. Their median views are 3.8x those of a property listing." },
         ]},
         { stage: "Plan", skills: [
           { n: "Monthly calendar", b: "Carlucci", d: "16 to 20 posts a month, with the mix and posting times that perform best." },
@@ -640,9 +640,9 @@ export const STR = {
       resultsTitle: "Results",
       results: [
         { num: "9", l: "Custom skills in use" },
-        { num: "138k", l: "Views on the Morón carousel, shared 3,776 times" },
-        { num: "10 of 10", l: "@carlucciprop's ten most-viewed posts are West-side stories" },
-        { num: "16–20", l: "Posts a month planned for Carlucci" },
+        { num: "444k", l: "Instagram views on the West-side stories since Sep 2025 (24 posts)" },
+        { num: "62%", l: "Of the account's views, from under 15% of its posts" },
+        { num: "8,109", l: "Shares, versus 504 across the 130 property listings in the same period" },
         { num: "4", l: "Channels adapted from one topic (Punt de Vista)" },
         { num: "0", l: "Pieces published or emails sent without human review" },
       ],

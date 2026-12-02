@@ -300,6 +300,38 @@ const styles = `
   .final-statement p { font-size: 0.95rem; line-height: 1.7; color: rgba(255,255,255,0.95); font-weight: 400; }
   .academic-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.35); border-radius: 100px; padding: 0.4rem 1rem; font-size: 0.8rem; color: #ffffff; font-weight: 600; margin-bottom: 1.5rem; margin-right: 0.75rem; }
 
+  .case-hero-inner.has-demo { max-width: 1120px; display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: 3rem; align-items: center; }
+  .case-hero-inner.has-demo h1 { font-size: clamp(2rem, 3.6vw, 2.9rem); }
+  .ai-demo { background: #fff; color: #1A1A2E; border-radius: 20px; padding: 1.4rem 1.5rem 1.25rem; box-shadow: 0 30px 60px rgba(26,26,46,0.35); font-family: 'Nunito', sans-serif; text-align: left; }
+  .ai-demo-label { display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; font-weight: 700; color: #7A2CA4; margin-bottom: 0.9rem; }
+  .ai-demo-label::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: conic-gradient(#E05453, #C13483, #7A2CA4, #44319A, #E05453); }
+  .ai-demo-q { background: #F3F1F8; border-radius: 14px; padding: 0.75rem 0.9rem; font-size: 0.92rem; font-weight: 700; line-height: 1.4; min-height: 3.2em; }
+  .ai-demo-caret { display: inline-block; width: 2px; height: 1em; background: #C13483; margin-left: 2px; vertical-align: -0.12em; animation: aiBlink 0.9s steps(1) infinite; }
+  .ai-demo-a { margin-top: 0.9rem; min-height: 6.2em; }
+  .ai-demo-line { font-size: 0.88rem; line-height: 1.55; color: #3a3a52; margin-bottom: 0.45rem; opacity: 0; transform: translateY(6px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .ai-demo-line.on { opacity: 1; transform: none; }
+  .ai-demo-dots { display: flex; gap: 5px; padding: 0.4rem 0; }
+  .ai-demo-dots span { width: 7px; height: 7px; border-radius: 50%; background: #C9C3DC; animation: aiDot 1s ease-in-out infinite; }
+  .ai-demo-dots span:nth-child(2) { animation-delay: 0.15s; } .ai-demo-dots span:nth-child(3) { animation-delay: 0.3s; }
+  .ai-demo-src-label { font-size: 0.75rem; font-weight: 700; color: #8a86a0; margin: 0.6rem 0 0.45rem; }
+  .ai-demo-srcs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .ai-demo-src { font-size: 0.78rem; font-weight: 700; padding: 0.35rem 0.7rem; border-radius: 999px; background: #F3F1F8; color: #5b5775; opacity: 0; transform: scale(0.85); transition: opacity 0.35s ease, transform 0.35s cubic-bezier(.2,1.4,.4,1); }
+  .ai-demo-src.on { opacity: 1; transform: none; }
+  .ai-demo-src.hit { background: #E05453; color: #fff; }
+  .ai-demo-src.hit.on { animation: aiPing 1.4s ease-out 0.35s 2; }
+  .ai-demo-note { font-size: 0.74rem; color: #8a86a0; margin-top: 0.9rem; line-height: 1.45; opacity: 0; transition: opacity 0.6s ease; }
+  .ai-demo-note.on { opacity: 1; }
+  @keyframes aiBlink { 50% { opacity: 0; } }
+  @keyframes aiDot { 0%,100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(-4px); opacity: 1; } }
+  @keyframes aiPing { 0% { box-shadow: 0 0 0 0 rgba(224,84,83,0.55); } 100% { box-shadow: 0 0 0 14px rgba(224,84,83,0); } }
+  .learn-list { display: grid; gap: 1.5rem; }
+  .learn-item { border-left: 3px solid #C13483; padding: 0.1rem 0 0.1rem 1.25rem; }
+  .learn-item h3 { font-family: 'Nunito', sans-serif; font-size: 1.02rem; font-weight: 800; color: #1A1A2E; margin-bottom: 0.4rem; }
+  .learn-item p { font-size: 0.95rem; line-height: 1.7; color: #4a4a60; }
+  .learn-next { margin-top: 2rem; background: #F3F1F8; border-radius: 16px; padding: 1.4rem 1.5rem; }
+  .learn-next h3 { font-family: 'Nunito', sans-serif; font-size: 0.95rem; font-weight: 800; color: #7A2CA4; margin-bottom: 0.4rem; }
+  .learn-next p { font-size: 0.95rem; line-height: 1.7; color: #1A1A2E; }
+  @media (max-width: 900px) { .case-hero-inner.has-demo { grid-template-columns: 1fr; gap: 2.25rem; } }
   @media (max-width: 768px) {
     nav { padding: 1rem 1.5rem; }
     .nav-toggle { display: flex; }
@@ -482,13 +514,100 @@ function Footer() {
   );
 }
 
+const prefersReducedMotion = () => typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function AiAnswerDemo({ d }) {
+  const reduce = prefersReducedMotion();
+  const [typed, setTyped] = useState(reduce ? d.question.length : 0);
+  const [stage, setStage] = useState(reduce ? 4 : 0);
+  const [started, setStarted] = useState(false);
+  const boxRef = useRef(null);
+  useEffect(() => {
+    if (reduce || !boxRef.current) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setStarted(true); io.disconnect(); } }, { threshold: 0.5 });
+    io.observe(boxRef.current);
+    return () => io.disconnect();
+  }, [reduce]);
+  useEffect(() => {
+    if (reduce || !started) return;
+    setTyped(0); setStage(0);
+    const timers = [];
+    let i = 0;
+    const type = () => {
+      i += 1; setTyped(i);
+      if (i < d.question.length) timers.push(setTimeout(type, 28));
+      else {
+        timers.push(setTimeout(() => setStage(1), 250));
+        timers.push(setTimeout(() => setStage(2), 1300));
+        timers.push(setTimeout(() => setStage(3), 2100));
+        timers.push(setTimeout(() => setStage(4), 2700));
+      }
+    };
+    timers.push(setTimeout(type, 400));
+    return () => timers.forEach(clearTimeout);
+  }, [d, reduce, started]);
+  return (
+    <figure className="ai-demo" aria-label={d.aria} ref={boxRef}>
+      <div className="ai-demo-label">{d.label}</div>
+      <div className="ai-demo-q">{d.question.slice(0, typed)}{stage === 0 && <span className="ai-demo-caret" aria-hidden="true"/>}</div>
+      <div className="ai-demo-a">
+        {stage === 1 && <div className="ai-demo-dots" aria-hidden="true"><span/><span/><span/></div>}
+        {d.lines.map((l, k) => <p key={k} className={"ai-demo-line" + (stage >= 2 + k ? " on" : "")} style={{display: stage >= 2 ? "block" : "none"}}>{l}</p>)}
+      </div>
+      <div className="ai-demo-src-label">{d.sourcesLabel}</div>
+      <div className="ai-demo-srcs">
+        {d.sources.map((src, k) => <span key={k} className={"ai-demo-src" + (k === 0 ? " hit" : "") + (stage >= 3 ? " on" : "")} style={{transitionDelay: stage >= 3 ? `${k * 120}ms` : "0ms"}}>{src}</span>)}
+      </div>
+      <figcaption className={"ai-demo-note" + (stage >= 4 ? " on" : "")}>{d.note}</figcaption>
+    </figure>
+  );
+}
+
+function CountUp({ value, locale }) {
+  const ref = useRef(null);
+  const m = value.match(/^([^\d]*)([\d.,]+)(.*)$/s);
+  const [shown, setShown] = useState(value);
+  useEffect(() => {
+    if (!m || prefersReducedMotion() || !ref.current) { setShown(value); return; }
+    const [, pre, tok, post] = m;
+    const dec = locale === "es" ? "," : ".";
+    const grp = locale === "es" ? "." : ",";
+    const parts = tok.split(dec);
+    const decimals = parts.length > 1 ? parts[1].length : 0;
+    const grouped = parts[0].includes(grp);
+    const target = parseFloat(parts[0].split(grp).join("") + (decimals ? "." + parts[1] : ""));
+    const fmt = (n) => {
+      let [a, b] = n.toFixed(decimals).split(".");
+      if (grouped) a = a.replace(/\B(?=(\d{3})+(?!\d))/g, grp);
+      return pre + a + (b ? dec + b : "") + post;
+    };
+    setShown(fmt(0));
+    let raf, start;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const step = (ts) => {
+        if (!start) start = ts;
+        const p = Math.min(1, (ts - start) / 1400);
+        setShown(fmt(target * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) raf = requestAnimationFrame(step); else setShown(value);
+      };
+      raf = requestAnimationFrame(step);
+    }, { threshold: 0.4 });
+    io.observe(ref.current);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+  }, [value, locale]);
+  return <span ref={ref} aria-label={value}><span aria-hidden="true">{shown}</span></span>;
+}
+
 function CaseCarlucci({ t }) {
   return (
     <div className="case-page">
       <div className="case-hero" style={{ background: "linear-gradient(160deg, #E05453 0%, #C13483 35%, #7A2CA4 65%, #44319A 100%)" }}>
         <div className="case-hero-blob" style={{width:"400px",height:"400px",background:"#E05453",top:"-100px",right:"-80px"}}/>
         <div className="case-hero-blob" style={{width:"300px",height:"300px",background:"#7A2CA4",bottom:"-60px",left:"10%"}}/>
-        <div className="case-hero-inner">
+        <div className="case-hero-inner has-demo">
+          <div>
           <div className="case-tag tag-real-estate" style={{ marginBottom: "1.25rem" }}>{t.tag}</div>
           <h1>{t.h1}</h1>
           <p className="case-hero-desc">{t.desc}</p>
@@ -497,6 +616,8 @@ function CaseCarlucci({ t }) {
               <div className="case-meta-item" key={i}><div className="case-meta-label">{m.label}</div><div className="case-meta-value">{m.value}</div></div>
             ))}
           </div>
+          </div>
+          <AiAnswerDemo d={t.demo}/>
         </div>
       </div>
       <div className="case-content">
@@ -562,7 +683,7 @@ function CaseCarlucci({ t }) {
           <h2>{t.resultsTitle}</h2>
           <div className="results-grid results-grid-3">
             {t.results.map((r,i)=>(
-              <div className="result-card" key={i}><div className="result-num">{r.num}</div><div className="result-label">{r.l}</div></div>
+              <div className="result-card" key={i}><div className="result-num"><CountUp value={r.num} locale={t.locale}/></div><div className="result-label">{r.l}</div></div>
             ))}
           </div>
           <div className="video-block" style={{marginTop:"2rem"}}>
@@ -583,6 +704,15 @@ function CaseCarlucci({ t }) {
             <h3>{t.finalT}</h3>
             <p>{t.finalP}</p>
           </div>
+        </div>
+        <div className="cs-section">
+          <h2>{t.learnTitle}</h2>
+          <div className="learn-list">
+            {t.learnings.map((l,i)=>(
+              <div className="learn-item" key={i}><h3>{l.t}</h3><p>{l.d}</p></div>
+            ))}
+          </div>
+          <div className="learn-next"><h3>{t.nextT}</h3><p>{t.nextP}</p></div>
         </div>
       </div>
     </div>

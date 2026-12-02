@@ -276,6 +276,7 @@ const styles = `
   .tool-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
   .tool-name { font-family: 'Nunito', sans-serif; font-size: 0.85rem; font-weight: 700; color: #1A1A2E; margin-bottom: 0.2rem; }
   .tool-use { font-size: 0.75rem; color: #888; font-weight: 400; }
+  .results-grid-3 { grid-template-columns: repeat(auto-fit, minmax(220px,1fr)) !important; }
   .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 1.25rem; margin-top: 1.5rem; }
   .result-card { background: linear-gradient(135deg, #1A1A2E, #44319A); border-radius: 20px; padding: 1.75rem 1.5rem; text-align: center; border: 1px solid rgba(255,255,255,0.08); transition: transform 0.2s, box-shadow 0.2s; }
   .result-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(68,49,154,0.3); }
@@ -299,6 +300,31 @@ const styles = `
   .final-statement p { font-size: 0.95rem; line-height: 1.7; color: rgba(255,255,255,0.95); font-weight: 400; }
   .academic-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.35); border-radius: 100px; padding: 0.4rem 1rem; font-size: 0.8rem; color: #ffffff; font-weight: 600; margin-bottom: 1.5rem; margin-right: 0.75rem; }
 
+  .case-hero-inner.has-demo { max-width: 1120px; display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: 3rem; align-items: center; }
+  .case-hero-inner.has-demo h1 { font-size: clamp(2rem, 3.6vw, 2.9rem); }
+  .ai-demo { background: #fff; color: #1A1A2E; border-radius: 20px; padding: 1.4rem 1.5rem 1.25rem; box-shadow: 0 30px 60px rgba(26,26,46,0.35); font-family: 'Nunito', sans-serif; text-align: left; }
+  .ai-demo-label { display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; font-weight: 700; color: #7A2CA4; margin-bottom: 0.9rem; }
+  .ai-demo-label::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: conic-gradient(#E05453, #C13483, #7A2CA4, #44319A, #E05453); }
+  .ai-demo-q { background: #F3F1F8; border-radius: 14px; padding: 0.75rem 0.9rem; font-size: 0.92rem; font-weight: 700; line-height: 1.4; min-height: 3.2em; }
+  .ai-demo-caret { display: inline-block; width: 2px; height: 1em; background: #C13483; margin-left: 2px; vertical-align: -0.12em; animation: aiBlink 0.9s steps(1) infinite; }
+  .ai-demo-a { margin-top: 0.9rem; min-height: 6.2em; }
+  .ai-demo-line { font-size: 0.88rem; line-height: 1.55; color: #3a3a52; margin-bottom: 0.45rem; opacity: 0; transform: translateY(6px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .ai-demo-line.on { opacity: 1; transform: none; }
+  .ai-demo-dots { display: flex; gap: 5px; padding: 0.4rem 0; }
+  .ai-demo-dots span { width: 7px; height: 7px; border-radius: 50%; background: #C9C3DC; animation: aiDot 1s ease-in-out infinite; }
+  .ai-demo-dots span:nth-child(2) { animation-delay: 0.15s; } .ai-demo-dots span:nth-child(3) { animation-delay: 0.3s; }
+  .ai-demo-src-label { font-size: 0.75rem; font-weight: 700; color: #8a86a0; margin: 0.6rem 0 0.45rem; }
+  .ai-demo-srcs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .ai-demo-src { font-size: 0.78rem; font-weight: 700; padding: 0.35rem 0.7rem; border-radius: 999px; background: #F3F1F8; color: #5b5775; opacity: 0; transform: scale(0.85); transition: opacity 0.35s ease, transform 0.35s cubic-bezier(.2,1.4,.4,1); }
+  .ai-demo-src.on { opacity: 1; transform: none; }
+  .ai-demo-src.hit { background: #E05453; color: #fff; }
+  .ai-demo-src.hit.on { animation: aiPing 1.4s ease-out 0.35s 2; }
+  .ai-demo-note { font-size: 0.74rem; color: #8a86a0; margin-top: 0.9rem; line-height: 1.45; opacity: 0; transition: opacity 0.6s ease; }
+  .ai-demo-note.on { opacity: 1; }
+  @keyframes aiBlink { 50% { opacity: 0; } }
+  @keyframes aiDot { 0%,100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(-4px); opacity: 1; } }
+  @keyframes aiPing { 0% { box-shadow: 0 0 0 0 rgba(224,84,83,0.55); } 100% { box-shadow: 0 0 0 14px rgba(224,84,83,0); } }
+  @media (max-width: 900px) { .case-hero-inner.has-demo { grid-template-columns: 1fr; gap: 2.25rem; } }
   @media (max-width: 768px) {
     nav { padding: 1rem 1.5rem; }
     .nav-toggle { display: flex; }
@@ -481,13 +507,100 @@ function Footer() {
   );
 }
 
+const prefersReducedMotion = () => typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function AiAnswerDemo({ d }) {
+  const reduce = prefersReducedMotion();
+  const [typed, setTyped] = useState(reduce ? d.question.length : 0);
+  const [stage, setStage] = useState(reduce ? 4 : 0);
+  const [started, setStarted] = useState(false);
+  const boxRef = useRef(null);
+  useEffect(() => {
+    if (reduce || !boxRef.current) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setStarted(true); io.disconnect(); } }, { threshold: 0.5 });
+    io.observe(boxRef.current);
+    return () => io.disconnect();
+  }, [reduce]);
+  useEffect(() => {
+    if (reduce || !started) return;
+    setTyped(0); setStage(0);
+    const timers = [];
+    let i = 0;
+    const type = () => {
+      i += 1; setTyped(i);
+      if (i < d.question.length) timers.push(setTimeout(type, 28));
+      else {
+        timers.push(setTimeout(() => setStage(1), 250));
+        timers.push(setTimeout(() => setStage(2), 1300));
+        timers.push(setTimeout(() => setStage(3), 2100));
+        timers.push(setTimeout(() => setStage(4), 2700));
+      }
+    };
+    timers.push(setTimeout(type, 400));
+    return () => timers.forEach(clearTimeout);
+  }, [d, reduce, started]);
+  return (
+    <figure className="ai-demo" aria-label={d.aria} ref={boxRef}>
+      <div className="ai-demo-label">{d.label}</div>
+      <div className="ai-demo-q">{d.question.slice(0, typed)}{stage === 0 && <span className="ai-demo-caret" aria-hidden="true"/>}</div>
+      <div className="ai-demo-a">
+        {stage === 1 && <div className="ai-demo-dots" aria-hidden="true"><span/><span/><span/></div>}
+        {d.lines.map((l, k) => <p key={k} className={"ai-demo-line" + (stage >= 2 + k ? " on" : "")} style={{display: stage >= 2 ? "block" : "none"}}>{l}</p>)}
+      </div>
+      <div className="ai-demo-src-label">{d.sourcesLabel}</div>
+      <div className="ai-demo-srcs">
+        {d.sources.map((src, k) => <span key={k} className={"ai-demo-src" + (k === 0 ? " hit" : "") + (stage >= 3 ? " on" : "")} style={{transitionDelay: stage >= 3 ? `${k * 120}ms` : "0ms"}}>{src}</span>)}
+      </div>
+      <figcaption className={"ai-demo-note" + (stage >= 4 ? " on" : "")}>{d.note}</figcaption>
+    </figure>
+  );
+}
+
+function CountUp({ value, locale }) {
+  const ref = useRef(null);
+  const m = value.match(/^([^\d]*)([\d.,]+)(.*)$/s);
+  const [shown, setShown] = useState(value);
+  useEffect(() => {
+    if (!m || prefersReducedMotion() || !ref.current) { setShown(value); return; }
+    const [, pre, tok, post] = m;
+    const dec = locale === "es" ? "," : ".";
+    const grp = locale === "es" ? "." : ",";
+    const parts = tok.split(dec);
+    const decimals = parts.length > 1 ? parts[1].length : 0;
+    const grouped = parts[0].includes(grp);
+    const target = parseFloat(parts[0].split(grp).join("") + (decimals ? "." + parts[1] : ""));
+    const fmt = (n) => {
+      let [a, b] = n.toFixed(decimals).split(".");
+      if (grouped) a = a.replace(/\B(?=(\d{3})+(?!\d))/g, grp);
+      return pre + a + (b ? dec + b : "") + post;
+    };
+    setShown(fmt(0));
+    let raf, start;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const step = (ts) => {
+        if (!start) start = ts;
+        const p = Math.min(1, (ts - start) / 1400);
+        setShown(fmt(target * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) raf = requestAnimationFrame(step); else setShown(value);
+      };
+      raf = requestAnimationFrame(step);
+    }, { threshold: 0.4 });
+    io.observe(ref.current);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+  }, [value, locale]);
+  return <span ref={ref} aria-label={value}><span aria-hidden="true">{shown}</span></span>;
+}
+
 function CaseCarlucci({ t }) {
   return (
     <div className="case-page">
       <div className="case-hero" style={{ background: "linear-gradient(160deg, #E05453 0%, #C13483 35%, #7A2CA4 65%, #44319A 100%)" }}>
         <div className="case-hero-blob" style={{width:"400px",height:"400px",background:"#E05453",top:"-100px",right:"-80px"}}/>
         <div className="case-hero-blob" style={{width:"300px",height:"300px",background:"#7A2CA4",bottom:"-60px",left:"10%"}}/>
-        <div className="case-hero-inner">
+        <div className="case-hero-inner has-demo">
+          <div>
           <div className="case-tag tag-real-estate" style={{ marginBottom: "1.25rem" }}>{t.tag}</div>
           <h1>{t.h1}</h1>
           <p className="case-hero-desc">{t.desc}</p>
@@ -496,6 +609,8 @@ function CaseCarlucci({ t }) {
               <div className="case-meta-item" key={i}><div className="case-meta-label">{m.label}</div><div className="case-meta-value">{m.value}</div></div>
             ))}
           </div>
+          </div>
+          <AiAnswerDemo d={t.demo}/>
         </div>
       </div>
       <div className="case-content">
@@ -530,81 +645,6 @@ function CaseCarlucci({ t }) {
             <div className="logo-box"><div className="logo-box-label">{t.officeAfter}</div><img src={fachadaDespues} loading="lazy" decoding="async" width="800" height="600" alt="Fachada renovada de Carlucci Propiedades" style={{width:"100%",maxWidth:"340px",height:"auto",borderRadius:"10px"}}/></div>
           </div>
           <div className="process-step" style={{marginTop:"2rem"}}><div className="step-num">2</div><div className="step-body"><h3>{t.step2T}</h3><p>{t.step2P}</p></div></div>
-          <div className="actions-grid">
-            {t.actions.map((a,i)=>(
-              <div className="action-item" key={i}><span className="action-dot"/>{a}</div>
-            ))}
-          </div>
-          <div className="process-step" style={{marginTop:"2rem"}}><div className="step-num">3</div><div className="step-body"><h3>{t.step3T}</h3><p>{t.step3P}</p></div></div>
-          <div className="video-block" style={{marginTop:"2rem"}}>
-            <div className="video-label">{t.contentLabel}</div>
-            <div style={{display:"flex",gap:"1rem",justifyContent:"center",flexWrap:"wrap",marginTop:"0.75rem"}}>
-              <AutoVideo src={contenido1} width="368" height="660" aria-label={t.contentCaption} style={{width:"min(260px, 45%)",height:"auto",borderRadius:"14px",display:"block"}}/>
-              <AutoVideo src={contenido2} width="296" height="526" aria-label={t.contentCaption} style={{width:"min(260px, 45%)",height:"auto",borderRadius:"14px",display:"block"}}/>
-            </div>
-            <p style={{fontSize:"0.85rem",color:"rgba(255,255,255,0.85)",marginTop:"0.75rem",lineHeight:1.5}}>{t.contentCaption}</p>
-          </div>
-        </div>
-        <div className="cs-section">
-          <h2>{t.resultsTitle}</h2>
-          <div className="results-grid">
-            {t.results.map((r,i)=>(
-              <div className="result-card" key={i}><div className="result-num">{r.num}</div><div className="result-label">{r.l}</div></div>
-            ))}
-          </div>
-          <div className="video-block" style={{marginTop:"2rem"}}>
-            <div className="video-label">{t.serpLabel}</div>
-            <AutoVideo src={serpVideo} width="768" height="432" aria-label={t.serpCaption} style={{width:"100%",height:"auto",borderRadius:"14px",display:"block",border:"1px solid #eee"}}/>
-            <p style={{fontSize:"0.85rem",color:"rgba(255,255,255,0.85)",marginTop:"0.6rem",lineHeight:1.5}}>{t.serpCaption}</p>
-          </div>
-          <div className="final-statement" style={{marginTop:"2rem"}}>
-            <h3>{t.finalT}</h3>
-            <p>{t.finalP}</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function CaseCarlucciSeo({ t }) {
-  return (
-    <div className="case-page">
-      <div className="case-hero" style={{ background: "linear-gradient(160deg, #44319A 0%, #7A2CA4 45%, #C13483 100%)" }}>
-        <div className="case-hero-blob" style={{width:"400px",height:"400px",background:"#7A2CA4",top:"-100px",right:"-80px"}}/>
-        <div className="case-hero-blob" style={{width:"300px",height:"300px",background:"#C13483",bottom:"-60px",left:"10%"}}/>
-        <div className="case-hero-inner">
-          <div className="case-tag" style={{ marginBottom: "1.25rem", background: "rgba(255,255,255,0.16)", color: "#fff" }}>{t.tag}</div>
-          <h1>{t.h1}</h1>
-          <p className="case-hero-desc">{t.desc}</p>
-          <div className="case-hero-meta">
-            {t.meta.map((m, i) => (
-              <div className="case-meta-item" key={i}><div className="case-meta-label">{m.label}</div><div className="case-meta-value">{m.value}</div></div>
-            ))}
-          </div>
-        </div>
-      </div>
-      <div className="case-content">
-        <div className="cs-section">
-          <h2>{t.contextTitle}</h2>
-          <p>{t.contextP}</p>
-          <div className="problems-grid">
-            {t.problems.map((p, i) => (
-              <div className="problem-item" key={i}><span className="problem-icon" aria-hidden="true">✗</span><span className="problem-text">{p}</span></div>
-            ))}
-          </div>
-        </div>
-        <div className="cs-section">
-          <h2>{t.goalsTitle}</h2>
-          <div className="goals-grid">
-            {t.goals.map((g,i)=>(
-              <div className="goal-card" key={i}><div className="goal-icon" aria-hidden="true">{g.icon}</div><div className="goal-title">{g.t}</div><div className="goal-desc">{g.d}</div></div>
-            ))}
-          </div>
-        </div>
-        <div className="cs-section">
-          <h2>{t.processTitle}</h2>
-          <div className="process-step"><div className="step-num">1</div><div className="step-body"><h3>{t.step1T}</h3><p>{t.step1P}</p></div></div>
           <div style={{marginTop:"1.25rem"}}>
             <div style={{fontSize:"0.72rem",fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",color:"#7A2CA4",marginBottom:"0.6rem"}}>{t.schemaLabel}</div>
             <pre style={{background:"#1A1A2E",color:"#E8E8F0",borderRadius:"12px",padding:"1.25rem",overflowX:"auto",fontSize:"0.8rem",lineHeight:1.55,margin:0,fontFamily:"ui-monospace, SFMono-Regular, Menlo, monospace"}}><code>{`{
@@ -616,20 +656,33 @@ function CaseCarlucciSeo({ t }) {
   "knowsAbout": ["tasación", "venta", "alquiler"]
 }`}</code></pre>
           </div>
-          <div className="process-step" style={{marginTop:"2rem"}}><div className="step-num">2</div><div className="step-body"><h3>{t.step2T}</h3><p>{t.step2P}</p></div></div>
+          <div className="process-step" style={{marginTop:"2rem"}}><div className="step-num">3</div><div className="step-body"><h3>{t.step3T}</h3><p>{t.step3P}</p></div></div>
           <div className="actions-grid">
             {t.actions.map((a,i)=>(
               <div className="action-item" key={i}><span className="action-dot"/>{a}</div>
             ))}
           </div>
-          <div className="process-step" style={{marginTop:"2rem"}}><div className="step-num">3</div><div className="step-body"><h3>{t.step3T}</h3><p>{t.step3P}</p></div></div>
+          <div className="process-step" style={{marginTop:"2rem"}}><div className="step-num">4</div><div className="step-body"><h3>{t.step4T}</h3><p>{t.step4P}</p></div></div>
+          <div className="video-block" style={{marginTop:"2rem"}}>
+            <div className="video-label">{t.contentLabel}</div>
+            <div style={{display:"flex",gap:"1rem",justifyContent:"center",flexWrap:"wrap",marginTop:"0.75rem"}}>
+              <AutoVideo src={contenido1} width="368" height="660" aria-label={t.contentCaption} style={{width:"min(260px, 45%)",height:"auto",borderRadius:"14px",display:"block"}}/>
+              <AutoVideo src={contenido2} width="296" height="526" aria-label={t.contentCaption} style={{width:"min(260px, 45%)",height:"auto",borderRadius:"14px",display:"block"}}/>
+            </div>
+            <p style={{fontSize:"0.85rem",color:"rgba(255,255,255,0.85)",marginTop:"0.75rem",lineHeight:1.5}}>{t.contentCaption}</p>
+          </div>
         </div>
         <div className="cs-section">
           <h2>{t.resultsTitle}</h2>
-          <div className="results-grid">
+          <div className="results-grid results-grid-3">
             {t.results.map((r,i)=>(
-              <div className="result-card" key={i}><div className="result-num">{r.num}</div><div className="result-label">{r.l}</div></div>
+              <div className="result-card" key={i}><div className="result-num"><CountUp value={r.num} locale={t.locale}/></div><div className="result-label">{r.l}</div></div>
             ))}
+          </div>
+          <div className="video-block" style={{marginTop:"2rem"}}>
+            <div className="video-label">{t.serpLabel}</div>
+            <AutoVideo src={serpVideo} width="768" height="432" aria-label={t.serpCaption} style={{width:"100%",height:"auto",borderRadius:"14px",display:"block",border:"1px solid #eee"}}/>
+            <p style={{fontSize:"0.85rem",color:"rgba(255,255,255,0.85)",marginTop:"0.6rem",lineHeight:1.5}}>{t.serpCaption}</p>
           </div>
           <div style={{marginTop:"2rem"}}>
             <div style={{fontSize:"0.72rem",fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",color:"#7A2CA4",marginBottom:"0.6rem"}}>{t.gscLabel}</div>
@@ -897,10 +950,12 @@ function CasePromptDay({ t }) {
 }
 
 export default function Portfolio() {
-  const CASE_IDS = ["carlucci", "carluccigeo", "batech", "promptday", "copywriting"];
+  const CASE_IDS = ["carlucci", "batech", "promptday", "copywriting"];
+  const CASE_ALIASES = { carluccigeo: "carlucci" };
   const POST_SLUGS = POSTS.map(p => p.slug);
   const routeFromHash = () => {
     const h = window.location.hash.replace(/^#\/?/, "");
+    if (CASE_ALIASES[h]) return CASE_ALIASES[h];
     if (CASE_IDS.includes(h)) return h;
     const bm = h.match(/^blog\/(.+)$/);
     if (bm && POST_SLUGS.includes(bm[1])) return "post:" + bm[1];
@@ -945,7 +1000,7 @@ export default function Portfolio() {
 
   useEffect(() => {
     const base = "Francisco Carlucci · Digital Content Strategist";
-    const caseTitles = { carlucci: t.caseCarlucci.h1, carluccigeo: t.caseCarlucciSeo.h1, batech: t.caseBatech.h1, promptday: t.casePromptday.h1, copywriting: t.caseCopywriting.h1 };
+    const caseTitles = { carlucci: t.caseCarlucci.h1, batech: t.caseBatech.h1, promptday: t.casePromptday.h1, copywriting: t.caseCopywriting.h1 };
     let title = base;
     if (page.startsWith("post:")) {
       const p = POSTS.find(x => x.slug === page.slice(5));
@@ -974,17 +1029,15 @@ export default function Portfolio() {
   const caseIllustrations = {
     promptday: <CaseImage src={imgCasePromptday} alt="AI PrompT Day 2026 Barcelona" accent="#F5A623" position="center center"/>,
     carlucci: <CaseImage src={IMG_CARLUCCI} alt="Carlucci Propiedades web" accent="#E05453"/>,
-    carluccigeo: <div style={{width:"100%",height:"100%",minHeight:"340px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:"0.85rem",background:"linear-gradient(135deg,#44319A,#7A2CA4 55%,#C13483)"}}><div style={{fontSize:"4.5rem",lineHeight:1}} aria-hidden="true">🔍</div><div style={{fontFamily:"'Nunito',sans-serif",fontWeight:800,letterSpacing:"0.14em",fontSize:"0.8rem",color:"rgba(255,255,255,0.92)",textTransform:"uppercase"}}>SEO · GEO</div></div>,
     copywriting: <div style={{width:"100%",height:"100%",minHeight:"340px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:"0.85rem",background:"linear-gradient(135deg,#C13483,#7A2CA4 55%,#44319A)"}}><div style={{fontSize:"4.5rem",lineHeight:1}} aria-hidden="true">✍️</div><div style={{fontFamily:"'Nunito',sans-serif",fontWeight:800,letterSpacing:"0.14em",fontSize:"0.8rem",color:"rgba(255,255,255,0.92)",textTransform:"uppercase"}}>COPY</div></div>,
     batech: <CaseImage src={IMG_BATECH} alt="BATECH Digital Marketing Plan" accent="#7A2CA4"/>,
   };
-  const caseTagClasses = { promptday: "tag-event", carlucci: "tag-real-estate", carluccigeo: "tag-marketing", batech: "tag-marketing", copywriting: "tag-marketing" };
+  const caseTagClasses = { promptday: "tag-event", carlucci: "tag-real-estate", batech: "tag-marketing", copywriting: "tag-marketing" };
   const caseOrder = [
-    { id: "promptday", reverse: false },
-    { id: "carlucci", reverse: true },
-    { id: "carluccigeo", reverse: false },
-    { id: "batech", reverse: true },
-    { id: "copywriting", reverse: false },
+    { id: "carlucci", reverse: false },
+    { id: "promptday", reverse: true },
+    { id: "batech", reverse: false },
+    { id: "copywriting", reverse: true },
   ];
   const cases = caseOrder.map(({ id, reverse }) => ({
     id, reverse,
@@ -996,7 +1049,6 @@ export default function Portfolio() {
   const navProps = { onGoHome: goHome, scrolled, t, lang, setLang };
 
   if (page === "carlucci") return (<><style>{styles}</style><NavBar {...navProps}/><main id="contenido" tabIndex={-1}><CaseCarlucci t={t.caseCarlucci}/></main><Footer/></>);
-  if (page === "carluccigeo") return (<><style>{styles}</style><NavBar {...navProps}/><main id="contenido" tabIndex={-1}><CaseCarlucciSeo t={t.caseCarlucciSeo}/></main><Footer/></>);
   if (page === "copywriting") return (<><style>{styles}</style><NavBar {...navProps}/><main id="contenido" tabIndex={-1}><CaseCopywriting t={t.caseCopywriting}/></main><Footer/></>);
   if (page === "batech") return (<><style>{styles}</style><NavBar {...navProps}/><main id="contenido" tabIndex={-1}><CaseBatech t={t.caseBatech}/></main><Footer/></>);
   if (page === "promptday") return (<><style>{styles}</style><NavBar {...navProps}/><main id="contenido" tabIndex={-1}><CasePromptDay t={t.casePromptday}/></main><Footer/></>);

@@ -325,6 +325,25 @@ const styles = `
   @keyframes aiDot { 0%,100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(-4px); opacity: 1; } }
   @keyframes aiPing { 0% { box-shadow: 0 0 0 0 rgba(224,84,83,0.55); } 100% { box-shadow: 0 0 0 14px rgba(224,84,83,0); } }
   @media (max-width: 900px) { .case-hero-inner.has-demo { grid-template-columns: 1fr; gap: 2.25rem; } }
+  .anat { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 1.75rem; align-items: start; margin-top: 1.25rem; }
+  .anat-code { background: #1A1A2E; color: #E8E8F0; border-radius: 14px; padding: 1.25rem 1.35rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; line-height: 1.65; white-space: pre-wrap; margin: 0; }
+  .anat-code .k { color: #F2A0C8; } .anat-code .h { color: #B9A6F5; font-weight: 700; }
+  .anat-code .m { display: inline-flex; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: #E05453; color: #fff; font-family: 'Nunito', sans-serif; font-size: 0.7rem; font-weight: 800; align-items: center; justify-content: center; margin-left: 0.4rem; vertical-align: 0.05em; }
+  .anat-notes { display: grid; gap: 1rem; counter-reset: an; list-style: none; padding: 0; margin: 0; }
+  .anat-notes li { display: grid; grid-template-columns: 1.6rem 1fr; gap: 0.6rem; }
+  .anat-notes li::before { counter-increment: an; content: counter(an); width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #E05453; color: #fff; font-family: 'Nunito', sans-serif; font-size: 0.8rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .anat-notes h3 { font-family: 'Nunito', sans-serif; font-size: 0.95rem; font-weight: 800; color: #1A1A2E; margin-bottom: 0.2rem; }
+  .anat-notes p { font-size: 0.9rem; line-height: 1.6; color: #4a4a60; }
+  .pipe { display: grid; margin-top: 0.5rem; }
+  .pipe-stage { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1.5rem; padding: 1.25rem 0; border-top: 1px solid #ece8f3; }
+  .pipe-stage:first-child { border-top: 0; }
+  .pipe-name { display: flex; align-items: baseline; gap: 0.55rem; font-family: 'Baloo 2', sans-serif; font-size: 1.25rem; font-weight: 800; color: #7A2CA4; }
+  .pipe-name span { font-family: 'Nunito', sans-serif; font-size: 0.8rem; font-weight: 800; color: #C13483; }
+  .pipe-skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem 1.5rem; }
+  .pipe-skill h3 { font-family: 'Nunito', sans-serif; font-size: 0.98rem; font-weight: 800; color: #1A1A2E; margin-bottom: 0.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+  .pipe-skill h3 small { font-size: 0.7rem; font-weight: 700; color: #7A2CA4; background: #F3F1F8; border-radius: 999px; padding: 0.15rem 0.55rem; }
+  .pipe-skill p { font-size: 0.9rem; line-height: 1.6; color: #4a4a60; }
+  @media (max-width: 900px) { .anat { grid-template-columns: 1fr; } .pipe-stage { grid-template-columns: 1fr; gap: 0.75rem; } }
   @media (max-width: 768px) {
     nav { padding: 1rem 1.5rem; }
     .nav-toggle { display: flex; }
@@ -703,6 +722,81 @@ function CaseCarlucci({ t }) {
   );
 }
 
+function CaseSkills({ t }) {
+  return (
+    <div className="case-page">
+      <div className="case-hero" style={{ background: "linear-gradient(160deg, #44319A 0%, #7A2CA4 50%, #E05453 100%)" }}>
+        <div className="case-hero-blob" style={{width:"400px",height:"400px",background:"#7A2CA4",top:"-100px",right:"-80px"}}/>
+        <div className="case-hero-blob" style={{width:"300px",height:"300px",background:"#E05453",bottom:"-60px",left:"10%"}}/>
+        <div className="case-hero-inner">
+          <div className="case-tag" style={{ marginBottom: "1.25rem", background: "rgba(255,255,255,0.16)", color: "#fff" }}>{t.tag}</div>
+          <h1>{t.h1}</h1>
+          <p className="case-hero-desc">{t.desc}</p>
+          <div className="case-hero-meta">
+            {t.meta.map((m, i) => (
+              <div className="case-meta-item" key={i}><div className="case-meta-label">{m.label}</div><div className="case-meta-value">{m.value}</div></div>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="case-content">
+        <div className="cs-section">
+          <h2>{t.contextTitle}</h2>
+          <p>{t.contextP}</p>
+          <div className="problems-grid">
+            {t.problems.map((p, i) => (
+              <div className="problem-item" key={i}><span className="problem-icon" aria-hidden="true">✗</span><span className="problem-text">{p}</span></div>
+            ))}
+          </div>
+        </div>
+        <div className="cs-section">
+          <h2>{t.principlesTitle}</h2>
+          <div className="goals-grid">
+            {t.principles.map((g,i)=>(
+              <div className="goal-card" key={i}><div className="goal-icon" aria-hidden="true">{g.icon}</div><div className="goal-title">{g.t}</div><div className="goal-desc">{g.d}</div></div>
+            ))}
+          </div>
+        </div>
+        <div className="cs-section">
+          <h2>{t.anatomyTitle}</h2>
+          <p>{t.anatomyP}</p>
+          <div className="anat">
+            <pre className="anat-code"><code><span className="k">---</span>{"\n"}<span className="k">name:</span> carlucci-radar-mercado{"\n"}<span className="k">description:</span> Releva las noticias semanales del mercado inmobiliario argentino y las traduce a ideas de contenido locales para Carlucci Propiedades.<span className="m">1</span>{"\n"}<span className="k">---</span>{"\n\n"}<span className="h">## Filtro</span><span className="m">2</span>{"\n"}Una noticia entra solo si podés contestar «¿qué cambia para alguien que vive o quiere vivir en Zona Oeste?».{"\n\n"}<span className="h">## Entrega</span><span className="m">3</span>{"\n"}De 3 a 5 noticias, cada una con titular propio, fuente con link y fecha, ángulo local y formato sugerido.{"\n\n"}<span className="h">## Investigación</span><span className="m">4</span>{"\n"}Usá varias búsquedas separadas, abrí las notas que vas a citar y priorizá fuentes oficiales y medios reconocidos.</code></pre>
+            <ol className="anat-notes">
+              {t.anatomyNotes.map((n,i)=>(<li key={i}><div><h3>{n.t}</h3><p>{n.d}</p></div></li>))}
+            </ol>
+          </div>
+        </div>
+        <div className="cs-section">
+          <h2>{t.pipelineTitle}</h2>
+          <div className="pipe">
+            {t.pipeline.map((st,i)=>(
+              <div className="pipe-stage" key={i}>
+                <div className="pipe-name"><span>{i+1}</span>{st.stage}</div>
+                <div className="pipe-skills">
+                  {st.skills.map((sk,k)=>(<div className="pipe-skill" key={k}><h3>{sk.n}<small>{sk.b}</small></h3><p>{sk.d}</p></div>))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="cs-section">
+          <h2>{t.resultsTitle}</h2>
+          <div className="results-grid results-grid-3">
+            {t.results.map((r,i)=>(
+              <div className="result-card" key={i}><div className="result-num"><CountUp value={r.num} locale={t.locale}/></div><div className="result-label">{r.l}</div></div>
+            ))}
+          </div>
+          <div className="final-statement" style={{marginTop:"2rem"}}>
+            <h3>{t.finalT}</h3>
+            <p>{t.finalP}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function CaseCopywriting({ t }) {
   return (
     <div className="case-page">
@@ -950,7 +1044,7 @@ function CasePromptDay({ t }) {
 }
 
 export default function Portfolio() {
-  const CASE_IDS = ["carlucci", "batech", "promptday", "copywriting"];
+  const CASE_IDS = ["carlucci", "skills", "batech", "promptday", "copywriting"];
   const CASE_ALIASES = { carluccigeo: "carlucci" };
   const POST_SLUGS = POSTS.map(p => p.slug);
   const routeFromHash = () => {
@@ -1000,7 +1094,7 @@ export default function Portfolio() {
 
   useEffect(() => {
     const base = "Francisco Carlucci · Digital Content Strategist";
-    const caseTitles = { carlucci: t.caseCarlucci.h1, batech: t.caseBatech.h1, promptday: t.casePromptday.h1, copywriting: t.caseCopywriting.h1 };
+    const caseTitles = { carlucci: t.caseCarlucci.h1, skills: t.caseSkills.h1, batech: t.caseBatech.h1, promptday: t.casePromptday.h1, copywriting: t.caseCopywriting.h1 };
     let title = base;
     if (page.startsWith("post:")) {
       const p = POSTS.find(x => x.slug === page.slice(5));
@@ -1029,15 +1123,17 @@ export default function Portfolio() {
   const caseIllustrations = {
     promptday: <CaseImage src={imgCasePromptday} alt="AI PrompT Day 2026 Barcelona" accent="#F5A623" position="center center"/>,
     carlucci: <CaseImage src={IMG_CARLUCCI} alt="Carlucci Propiedades web" accent="#E05453"/>,
+    skills: <div style={{width:"100%",height:"100%",minHeight:"340px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:"0.85rem",background:"linear-gradient(135deg,#44319A,#7A2CA4 55%,#E05453)"}}><div style={{fontSize:"4.5rem",lineHeight:1}} aria-hidden="true">🧩</div><div style={{fontFamily:"'Nunito',sans-serif",fontWeight:800,letterSpacing:"0.14em",fontSize:"0.8rem",color:"rgba(255,255,255,0.92)",textTransform:"uppercase"}}>SKILLS</div></div>,
     copywriting: <div style={{width:"100%",height:"100%",minHeight:"340px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:"0.85rem",background:"linear-gradient(135deg,#C13483,#7A2CA4 55%,#44319A)"}}><div style={{fontSize:"4.5rem",lineHeight:1}} aria-hidden="true">✍️</div><div style={{fontFamily:"'Nunito',sans-serif",fontWeight:800,letterSpacing:"0.14em",fontSize:"0.8rem",color:"rgba(255,255,255,0.92)",textTransform:"uppercase"}}>COPY</div></div>,
     batech: <CaseImage src={IMG_BATECH} alt="BATECH Digital Marketing Plan" accent="#7A2CA4"/>,
   };
-  const caseTagClasses = { promptday: "tag-event", carlucci: "tag-real-estate", batech: "tag-marketing", copywriting: "tag-marketing" };
+  const caseTagClasses = { promptday: "tag-event", carlucci: "tag-real-estate", skills: "tag-marketing", batech: "tag-marketing", copywriting: "tag-marketing" };
   const caseOrder = [
     { id: "carlucci", reverse: false },
-    { id: "promptday", reverse: true },
-    { id: "batech", reverse: false },
+    { id: "skills", reverse: true },
+    { id: "promptday", reverse: false },
     { id: "copywriting", reverse: true },
+    { id: "batech", reverse: false },
   ];
   const cases = caseOrder.map(({ id, reverse }) => ({
     id, reverse,
@@ -1049,6 +1145,7 @@ export default function Portfolio() {
   const navProps = { onGoHome: goHome, scrolled, t, lang, setLang };
 
   if (page === "carlucci") return (<><style>{styles}</style><NavBar {...navProps}/><main id="contenido" tabIndex={-1}><CaseCarlucci t={t.caseCarlucci}/></main><Footer/></>);
+  if (page === "skills") return (<><style>{styles}</style><NavBar {...navProps}/><main id="contenido" tabIndex={-1}><CaseSkills t={t.caseSkills}/></main><Footer/></>);
   if (page === "copywriting") return (<><style>{styles}</style><NavBar {...navProps}/><main id="contenido" tabIndex={-1}><CaseCopywriting t={t.caseCopywriting}/></main><Footer/></>);
   if (page === "batech") return (<><style>{styles}</style><NavBar {...navProps}/><main id="contenido" tabIndex={-1}><CaseBatech t={t.caseBatech}/></main><Footer/></>);
   if (page === "promptday") return (<><style>{styles}</style><NavBar {...navProps}/><main id="contenido" tabIndex={-1}><CasePromptDay t={t.casePromptday}/></main><Footer/></>);

@@ -12,7 +12,6 @@ import contenido1 from './assets/contenido-1.mp4';
 import contenido2 from './assets/contenido-2.mp4';
 import fachadaAntes from './assets/fachada-antes.webp';
 import fachadaDespues from './assets/fachada-despues.webp';
-import imgGscCarlucci from './assets/gsc-carlucci.webp';
 import imgPomelli from './assets/pomelli-carrusel.webp';
 
 const styles = `
@@ -645,17 +644,6 @@ function CaseCarlucci({ t }) {
             <div className="logo-box"><div className="logo-box-label">{t.officeAfter}</div><img src={fachadaDespues} loading="lazy" decoding="async" width="800" height="600" alt="Fachada renovada de Carlucci Propiedades" style={{width:"100%",maxWidth:"340px",height:"auto",borderRadius:"10px"}}/></div>
           </div>
           <div className="process-step" style={{marginTop:"2rem"}}><div className="step-num">2</div><div className="step-body"><h3>{t.step2T}</h3><p>{t.step2P}</p></div></div>
-          <div style={{marginTop:"1.25rem"}}>
-            <div style={{fontSize:"0.72rem",fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",color:"#7A2CA4",marginBottom:"0.6rem"}}>{t.schemaLabel}</div>
-            <pre style={{background:"#1A1A2E",color:"#E8E8F0",borderRadius:"12px",padding:"1.25rem",overflowX:"auto",fontSize:"0.8rem",lineHeight:1.55,margin:0,fontFamily:"ui-monospace, SFMono-Regular, Menlo, monospace"}}><code>{`{
-  "@context": "https://schema.org",
-  "@type": "RealEstateAgent",
-  "name": "Carlucci Propiedades",
-  "url": "https://icarlucci.com.ar",
-  "areaServed": ["Ituzaingó", "Castelar", "Morón"],
-  "knowsAbout": ["tasación", "venta", "alquiler"]
-}`}</code></pre>
-          </div>
           <div className="process-step" style={{marginTop:"2rem"}}><div className="step-num">3</div><div className="step-body"><h3>{t.step3T}</h3><p>{t.step3P}</p></div></div>
           <div className="actions-grid">
             {t.actions.map((a,i)=>(
@@ -683,11 +671,6 @@ function CaseCarlucci({ t }) {
             <div className="video-label">{t.serpLabel}</div>
             <AutoVideo src={serpVideo} width="768" height="432" aria-label={t.serpCaption} style={{width:"100%",height:"auto",borderRadius:"14px",display:"block",border:"1px solid #eee"}}/>
             <p style={{fontSize:"0.85rem",color:"rgba(255,255,255,0.85)",marginTop:"0.6rem",lineHeight:1.5}}>{t.serpCaption}</p>
-          </div>
-          <div style={{marginTop:"2rem"}}>
-            <div style={{fontSize:"0.72rem",fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",color:"#7A2CA4",marginBottom:"0.6rem"}}>{t.gscLabel}</div>
-            <img src={imgGscCarlucci} alt="Google Search Console — Carlucci Propiedades" loading="lazy" decoding="async" style={{width:"100%",height:"auto",borderRadius:"12px",border:"1px solid #eee",display:"block"}}/>
-            <p style={{fontSize:"0.85rem",color:"#666",marginTop:"0.6rem",lineHeight:1.5}}>{t.gscCaption}</p>
           </div>
           <div className="final-statement" style={{marginTop:"2rem"}}>
             <h3>{t.proofT}</h3>

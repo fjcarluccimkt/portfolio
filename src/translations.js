@@ -5,8 +5,9 @@ export const STR = {
     skip: "Saltar al contenido",
     hero: {
       badge: "Disponible para proyectos",
-      hello: "Hola 👋",
+      hello: "Hola,",
       im: "soy",
+      widths: ["91.7%", "82.2%", "98.6%"],
       desc: "Social Media Manager y Content Creator con más de 10 años construyendo presencia digital. Trabajo en la intersección entre estrategia, contenido e inteligencia artificial — y sé cómo hacer que eso se note en los resultados.",
       ctaCases: "Ver casos de estudio",
       ctaWrite: "Escríbeme",
@@ -52,7 +53,7 @@ export const STR = {
       label: "Contenido",
       titlePre: "Contribuciones ",
       titleEm: "en LinkedIn",
-      viewPost: "Ver publicación →",
+      viewPost: "Ver publicación",
       cards: [
         {
           title: "Google lanza Pomelli: IA + marketing para pymes",
@@ -70,8 +71,8 @@ export const STR = {
       titleEm: "reflexiones",
       intro: "Ideas sobre marketing digital, contenido e inteligencia artificial aplicada.",
       readMore: "Leer nota",
-      back: "← Volver al blog",
-      backHome: "← Volver al inicio",
+      back: "Volver al blog",
+      backHome: "Volver al inicio",
       empty: "Pronto: primeras notas.",
     },
     about: {
@@ -98,7 +99,7 @@ export const STR = {
       desc: "Si tienes un proyecto en mente o buscas un profesional de marketing y contenidos, escríbeme. Disponible para proyectos freelance y posiciones en España.",
       ariaEmail: "Enviar email a fjcarlucci.mkt@gmail.com",
       ariaLinkedin: "Visitar perfil de LinkedIn de Francisco Carlucci",
-      cv: "📄 Descargar CV",
+      cv: "Descargar CV",
       ariaCv: "Descargar el CV de Francisco Carlucci en PDF",
     },
     caseCarlucci: {
@@ -140,7 +141,7 @@ export const STR = {
       actions: ["H1 en formato pregunta", "Índice y secciones extraíbles", "Copy multirregistro (informativo, local, comercial)", "Artículos de 1.500–1.800 palabras"],
       step4T: "Sistema de contenido asistido por IA",
       step4P: "Una cadencia semanal fija (artículo de blog, tres publicaciones en Instagram y actualización de Google Business Profile) sostenida con skills propias construidas con Claude: radar semanal del mercado inmobiliario, historias locales del Oeste, calendario mensual y redacción y optimización de artículos. La IA acelera la investigación y la producción; el criterio editorial y la voz de la marca siguen siendo humanos. Los reels de propiedades se graban en la oficina y se editan dentro del mismo flujo.",
-      contentLabel: "📱 Contenido real producido para la marca",
+      contentLabel: "Contenido real producido para la marca",
       contentCaption: "Piezas audiovisuales para redes: house tours y contenido de propiedades que sostienen la presencia diaria de la marca.",
       resultsTitle: "Resultados",
       results: [
@@ -151,7 +152,7 @@ export const STR = {
         { num: "10 de 19", l: "Respuestas del Modo IA de Google que citan a Carlucci" },
         { num: "7.600", l: "Acciones desde Google Business Profile en 12 meses" },
       ],
-      serpLabel: "🔍 La marca, en la primera página de Google",
+      serpLabel: "La marca, en la primera página de Google",
       serpCaption: "Al buscar inmobiliarias de la zona, Carlucci Propiedades aparece en la primera página de forma orgánica: posición media 1,6 en «inmobiliarias ituzaingo».",
       proofT: "Prueba verificable",
       proofP: "Datos estructurados en producción, comprobables en el código del sitio. Métricas de Google Search Console y Google Business Profile (dic. 2025 – nov. 2026). Citabilidad medida en el Modo IA de Google (dic. 2026) con 19 búsquedas reales de su público: Carlucci es fuente principal en preguntas sobre honorarios, contratos y reservas, y aparece entre las inmobiliarias recomendadas en Ituzaingó.",
@@ -178,7 +179,7 @@ export const STR = {
       embedLabel: "El carrusel, en LinkedIn",
       embedTitle: "POMELLI, la nueva IA de Google",
       embedDesc: "Carrusel de 6 páginas · copy y guion propios.",
-      embedCta: "342 reacciones · 22 comentarios · 87 compartidos · Ver en LinkedIn →",
+      embedCta: "342 reacciones · 22 comentarios · 87 compartidos · Ver en LinkedIn",
       samples: [
         { quote: "Transparencia obligatoria. La IA entra en una nueva etapa regulatoria.", brand: "Macaque Agency · B2B / IA" },
         { quote: "Apta a crédito. Apta a vos.", brand: "Carlucci Propiedades · Inmobiliaria" },
@@ -225,7 +226,7 @@ export const STR = {
       finalP: "Un buen copy no se nota: se lee como si no pudiera ser de otra forma. Ese es el trabajo — que cada marca suene a sí misma, en el canal correcto, con la idea justa.",
     },
     caseBatech: {
-      badge: "📚 Proyecto académico · UPF / Tecnocampus",
+      badge: "Proyecto académico · UPF / Tecnocampus",
       tag: "Marketing Digital · IA · E-commerce",
       h1: "IA y estrategia 360° para escalar una marca de moda tecnológica",
       desc: "Plan de marketing digital integral para BATECH, marca catalana de moda masculina tecnológica. Desarrollado como proyecto final del Posgrado en Marketing Digital e Inteligencia Artificial de la Universitat Pompeu Fabra / Tecnocampus.",
@@ -300,7 +301,7 @@ export const STR = {
       projectTitle: "El proyecto",
       projectP1: "AI PrompT Day es un evento presencial que reúne a profesionales del marketing y la comunicación en torno a la inteligencia artificial aplicada. Su segunda edición se celebró en el Cinesa Diagonal Mar de Barcelona, organizada por Pedro Rojas y Cristian Costa, con más de una docena de speakers especializados.",
       projectP2: "Mi rol abarcó la gestión de canales y la producción de contenido en dos fases diferenciadas: una campaña pre-evento en LinkedIn, Instagram, TikTok y YouTube desde diciembre de 2025 hasta la semana del evento, y la cobertura en vivo el día del evento a través de X.",
-      videoLabel: "▶ Aftermovie oficial · AI PrompT Day 2026",
+      videoLabel: "Aftermovie oficial · AI PrompT Day 2026",
       producedTitle: "Qué produje",
       producedP: "El trabajo se organizó en dos fases: pre-evento y cobertura en directo. En la fase previa gestioné los canales de Instagram, TikTok, LinkedIn y YouTube con contenido adaptado a cada plataforma. El día del evento, cubrí en tiempo real a través de X — publicando desde el lugar, con actualizaciones entre sesiones y mención de ponentes y sponsors.",
       channels: [
@@ -327,8 +328,9 @@ export const STR = {
     skip: "Skip to content",
     hero: {
       badge: "Available for projects",
-      hello: "Hi 👋",
+      hello: "Hi,",
       im: "I'm",
+      widths: ["148.2%", "82.2%", "98.6%"],
       desc: "Social Media Manager and Content Creator with 10+ years building digital presence. I work at the intersection of strategy, content and artificial intelligence — and I know how to make it show in the results.",
       ctaCases: "View case studies",
       ctaWrite: "Get in touch",
@@ -374,7 +376,7 @@ export const STR = {
       label: "Content",
       titlePre: "Contributions ",
       titleEm: "on LinkedIn",
-      viewPost: "View post →",
+      viewPost: "View post",
       cards: [
         {
           title: "Google launches Pomelli: AI + marketing for small businesses",
@@ -392,8 +394,8 @@ export const STR = {
       titleEm: "thoughts",
       intro: "Ideas on digital marketing, content and applied artificial intelligence.",
       readMore: "Read note",
-      back: "← Back to blog",
-      backHome: "← Back home",
+      back: "Back to blog",
+      backHome: "Back home",
       empty: "Coming soon: first notes.",
     },
     about: {
@@ -420,7 +422,7 @@ export const STR = {
       desc: "If you have a project in mind or you're looking for a marketing and content professional, drop me a line. Available for freelance projects and full-time roles in Spain.",
       ariaEmail: "Email fjcarlucci.mkt@gmail.com",
       ariaLinkedin: "Visit Francisco Carlucci's LinkedIn profile",
-      cv: "📄 Download CV",
+      cv: "Download CV",
       ariaCv: "Download Francisco Carlucci's CV as PDF",
     },
     caseCarlucci: {
@@ -462,7 +464,7 @@ export const STR = {
       actions: ["Question-framed H1", "Extractable ToC and sections", "Multi-register copy (informational, local, commercial)", "1,500–1,800-word articles"],
       step4T: "AI-assisted content system",
       step4P: "A fixed weekly cadence (one blog article, three Instagram posts and a Google Business Profile update) powered by custom skills built with Claude: a weekly real-estate market radar, local West-side stories, a monthly calendar, and article writing and optimization. AI speeds up research and production; editorial judgment and brand voice stay human. Property reels are shot at the office and edited within the same workflow.",
-      contentLabel: "📱 Real content produced for the brand",
+      contentLabel: "Real content produced for the brand",
       contentCaption: "Social video pieces: house tours and property content that keep the brand present day to day.",
       resultsTitle: "Results",
       results: [
@@ -473,7 +475,7 @@ export const STR = {
         { num: "10 of 19", l: "Google AI Mode answers that cite Carlucci" },
         { num: "7,600", l: "Google Business Profile actions in 12 months" },
       ],
-      serpLabel: "🔍 The brand on Google's first page",
+      serpLabel: "The brand on Google's first page",
       serpCaption: "Searching for local real estate agencies, Carlucci Propiedades shows up organically on page one: average position 1.6 for \"inmobiliarias ituzaingo\".",
       proofT: "Verifiable proof",
       proofP: "Structured data in production, checkable in the site's source. Metrics from Google Search Console and Google Business Profile (Dec 2025 – Nov 2026). Citability measured in Google AI Mode (Dec 2026) across 19 real audience questions: Carlucci is a leading source on fees, leases and property reservations, and appears among the recommended agencies in Ituzaingó.",
@@ -500,7 +502,7 @@ export const STR = {
       embedLabel: "The carousel, on LinkedIn",
       embedTitle: "POMELLI, Google's new AI",
       embedDesc: "6-slide carousel · own copy and script.",
-      embedCta: "342 reactions · 22 comments · 87 shares · View on LinkedIn →",
+      embedCta: "342 reactions · 22 comments · 87 shares · View on LinkedIn",
       samples: [
         { quote: "Transparencia obligatoria. La IA entra en una nueva etapa regulatoria.", brand: "Macaque Agency · B2B / AI" },
         { quote: "Apta a crédito. Apta a vos.", brand: "Carlucci Propiedades · Real estate" },
@@ -547,7 +549,7 @@ export const STR = {
       finalP: "Good copy goes unnoticed: it reads as if it couldn't be any other way. That's the job — making each brand sound like itself, in the right channel, with the right idea.",
     },
     caseBatech: {
-      badge: "📚 Academic project · UPF / Tecnocampus",
+      badge: "Academic project · UPF / Tecnocampus",
       tag: "Digital Marketing · AI · E-commerce",
       h1: "AI and a 360° strategy to scale a tech fashion brand",
       desc: "End-to-end digital marketing plan for BATECH, a Catalan tech menswear brand. Developed as the capstone project for the Postgraduate Degree in Digital Marketing & Artificial Intelligence at Universitat Pompeu Fabra / Tecnocampus.",
@@ -622,7 +624,7 @@ export const STR = {
       projectTitle: "The project",
       projectP1: "AI PrompT Day is an in-person event that brings marketing and communication professionals together around applied artificial intelligence. Its second edition took place at Cinesa Diagonal Mar in Barcelona, organized by Pedro Rojas and Cristian Costa, with over a dozen specialized speakers.",
       projectP2: "My role covered channel management and content production in two distinct phases: a pre-event campaign on LinkedIn, Instagram, TikTok and YouTube from December 2025 through event week, and live coverage on X on the day of the event.",
-      videoLabel: "▶ Official aftermovie · AI PrompT Day 2026",
+      videoLabel: "Official aftermovie · AI PrompT Day 2026",
       producedTitle: "What I produced",
       producedP: "The work was organized in two phases: pre-event and live coverage. In the lead-up I managed the Instagram, TikTok, LinkedIn and YouTube channels with content adapted to each platform. On event day, I covered it in real time on X — posting from the venue, with updates between sessions and mentions of speakers and sponsors.",
       channels: [

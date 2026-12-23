@@ -14,6 +14,10 @@ import contenido2 from './assets/contenido-2.mp4';
 import fachadaAntes from './assets/fachada-antes.webp';
 import fachadaDespues from './assets/fachada-despues.webp';
 import imgPomelli from './assets/pomelli-carrusel.webp';
+import imgCasePdv from './assets/case-puntdevista.webp';
+import imgPdvTienda from './assets/pdv-tienda.webp';
+import imgPdvRender from './assets/pdv-render.webp';
+import imgPdvVerde from './assets/pdv-verde.webp';
 
 const AutoVideo = (props) => {
   const ref = useRef(null);
@@ -334,6 +338,148 @@ function CaseCarlucci({ t }) {
   );
 }
 
+function CaseSkills({ t }) {
+  return (
+    <div className="case-page">
+      <div className="case-hero c-skills">
+        <div className="case-hero-inner">
+          <h1>{t.h1}</h1>
+          <p className="case-hero-desc">{t.desc}</p>
+          <div className="case-hero-meta">
+            {t.meta.map((m, i) => (
+              <div className="case-meta-item" key={i}><div className="case-meta-label">{m.label}</div><div className="case-meta-value">{m.value}</div></div>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="case-content">
+        <div className="cs-section">
+          <h2>{t.contextTitle}</h2>
+          <p>{t.contextP}</p>
+          <div className="problems-grid">
+            {t.problems.map((p, i) => (
+              <div className="problem-item" key={i}><span className="problem-text">{p}</span></div>
+            ))}
+          </div>
+        </div>
+        <div className="cs-section">
+          <h2>{t.principlesTitle}</h2>
+          <div className="goals-grid">
+            {t.principles.map((g,i)=>(
+              <div className="goal-card" key={i}><div className="goal-title">{g.t}</div><div className="goal-desc">{g.d}</div></div>
+            ))}
+          </div>
+        </div>
+        <div className="cs-section">
+          <h2>{t.anatomyTitle}</h2>
+          <p>{t.anatomyP}</p>
+          <div className="anat">
+            <pre className="anat-code"><code><span className="k">---</span>{"\n"}<span className="k">name:</span> carlucci-radar-mercado{"\n"}<span className="k">description:</span> Releva las noticias semanales del mercado inmobiliario argentino y las traduce a ideas de contenido locales para Carlucci Propiedades.<span className="m">1</span>{"\n"}<span className="k">---</span>{"\n\n"}<span className="h">## Filtro</span><span className="m">2</span>{"\n"}Una noticia entra solo si podés contestar «¿qué cambia para alguien que vive o quiere vivir en Zona Oeste?».{"\n\n"}<span className="h">## Entrega</span><span className="m">3</span>{"\n"}De 3 a 5 noticias, cada una con titular propio, fuente con link y fecha, ángulo local y formato sugerido.{"\n\n"}<span className="h">## Investigación</span><span className="m">4</span>{"\n"}Usá varias búsquedas separadas, abrí las notas que vas a citar y priorizá fuentes oficiales y medios reconocidos.</code></pre>
+            <ol className="anat-notes">
+              {t.anatomyNotes.map((n,i)=>(<li key={i}><div><h3>{n.t}</h3><p>{n.d}</p></div></li>))}
+            </ol>
+          </div>
+        </div>
+        <div className="cs-section">
+          <h2>{t.pipelineTitle}</h2>
+          <div className="pipe">
+            {t.pipeline.map((st,i)=>(
+              <div className="pipe-stage" key={i}>
+                <div className="pipe-name"><span>{i+1}</span>{st.stage}</div>
+                <div className="pipe-skills">
+                  {st.skills.map((sk,k)=>(<div className="pipe-skill" key={k}><h3>{sk.n}<small>{sk.b}</small></h3><p>{sk.d}</p></div>))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="cs-section">
+          <h2>{t.resultsTitle}</h2>
+          <div className="results-grid results-grid-3">
+            {t.results.map((r,i)=>(
+              <div className="result-card" key={i}><div className="result-num"><CountUp value={r.num} locale={t.locale}/></div><div className="result-label">{r.l}</div></div>
+            ))}
+          </div>
+          <div className="final-statement">
+            <h3>{t.finalT}</h3>
+            <p>{t.finalP}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function CasePuntDeVista({ t }) {
+  const pieces = [imgPdvTienda, imgPdvRender, imgPdvVerde];
+  return (
+    <div className="case-page">
+      <div className="case-hero c-puntdevista">
+        <div className="case-hero-inner has-demo">
+          <div>
+            <h1>{t.h1}</h1>
+            <p className="case-hero-desc">{t.desc}</p>
+            <div className="case-hero-meta">
+              {t.meta.map((m, i) => (
+                <div className="case-meta-item" key={i}><div className="case-meta-label">{m.label}</div><div className="case-meta-value">{m.value}</div></div>
+              ))}
+            </div>
+          </div>
+          <figure className="swap">
+            <figcaption>{t.swap.label}</figcaption>
+            <div className="swap-before"><span>{t.swap.before}</span><s className="rotulo">{t.swap.from}</s></div>
+            <div className="swap-after"><span>{t.swap.after}</span><strong className="rotulo">{t.swap.to}</strong><p>{t.swap.plus}</p></div>
+          </figure>
+        </div>
+      </div>
+      <div className="case-content">
+        <div className="cs-section">
+          <h2>{t.contextTitle}</h2>
+          <p>{t.contextP}</p>
+          <div className="problems-grid">
+            {t.problems.map((p, i) => (<div className="problem-item" key={i}><span className="problem-text">{p}</span></div>))}
+          </div>
+        </div>
+        <div className="cs-section">
+          <h2>{t.planTitle}</h2>
+          <p>{t.planP}</p>
+          <div className="phases-grid">
+            {t.audiences.map((a, i) => (
+              <div className={`phase-card ph${i+1}`} key={i}><div className="phase-title">{a.t}</div><div className="phase-items">{a.d}</div></div>
+            ))}
+          </div>
+          <div className="idea">
+            <p className="rotulo">{t.idea}</p>
+            <p>{t.ideaP}</p>
+          </div>
+          <div className="goals-grid">
+            {t.pillars.map((g, i) => (<div className="goal-card" key={i}><div className="goal-title">{g.t}</div><div className="goal-desc">{g.d}</div></div>))}
+          </div>
+        </div>
+        <div className="cs-section">
+          <h2>{t.runTitle}</h2>
+          {t.steps.map((s, i) => (
+            <div className="process-step" key={i}><div className="step-num">{i+1}</div><div className="step-body"><h3>{s.t}</h3><p>{s.p}</p></div></div>
+          ))}
+          <div className="pieces">
+            {pieces.map((src, i) => (
+              <figure key={i}><img src={src} alt={t.pieces[i].alt} width="720" height="900" loading="lazy" decoding="async"/><figcaption>{t.pieces[i].c}</figcaption></figure>
+            ))}
+          </div>
+        </div>
+        <div className="cs-section">
+          <h2>{t.resultsTitle}</h2>
+          <div className="results-grid">
+            {t.results.map((r, i) => (<div className="result-card" key={i}><div className="result-num">{r.num}</div><div className="result-label">{r.l}</div></div>))}
+          </div>
+          <div className="final-statement quiet"><h3>{t.pendingT}</h3><p>{t.pendingP}</p></div>
+          <div className="final-statement"><h3>{t.finalT}</h3><p>{t.finalP}</p></div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function CaseCopywriting({ t }) {
   return (
     <div className="case-page">
@@ -567,7 +713,7 @@ function CasePromptDay({ t }) {
 }
 
 export default function Portfolio() {
-  const CASE_IDS = ["carlucci", "batech", "promptday", "copywriting"];
+  const CASE_IDS = ["carlucci", "puntdevista", "skills", "batech", "promptday", "copywriting"];
   const CASE_ALIASES = { carluccigeo: "carlucci" };
   const POST_SLUGS = POSTS.map(p => p.slug);
   const routeFromHash = () => {
@@ -610,7 +756,7 @@ export default function Portfolio() {
 
   useEffect(() => {
     const base = "Francisco Carlucci · Digital Content Strategist";
-    const caseTitles = { carlucci: t.caseCarlucci.h1, batech: t.caseBatech.h1, promptday: t.casePromptday.h1, copywriting: t.caseCopywriting.h1 };
+    const caseTitles = { carlucci: t.caseCarlucci.h1, puntdevista: t.casePuntDeVista.h1, skills: t.caseSkills.h1, batech: t.caseBatech.h1, promptday: t.casePromptday.h1, copywriting: t.caseCopywriting.h1 };
     let title = base;
     if (page.startsWith("post:")) {
       const p = POSTS.find(x => x.slug === page.slice(5));
@@ -627,16 +773,20 @@ export default function Portfolio() {
 
   const caseVisuals = {
     carlucci: <img src={imgCaseCarlucci} alt="Local de Carlucci Propiedades" width="900" height="675" loading="lazy" decoding="async"/>,
+    puntdevista: <img src={imgCasePdv} alt="Baño reformado por Punt de Vista en Terrassa" width="900" height="675" loading="lazy" decoding="async"/>,
+    skills: <div className="case-quote tile rotulo">{t.caseSkills.pipeline.map(st => <span key={st.stage}>{st.stage}</span>)}</div>,
     promptday: <img src={imgCasePromptday} alt="AI PrompT Day 2026 Barcelona" width="900" height="675" loading="lazy" decoding="async"/>,
     batech: <img src={imgCaseBatech} alt="BATECH" width="900" height="675" loading="lazy" decoding="async"/>,
     copywriting: <div className="case-quote rotulo" lang="es">{t.caseCopywriting.samples[1].quote}</div>,
   };
-  const caseLayout = { carlucci: " wide", promptday: "", batech: "", copywriting: " wide flip" };
-  const cases = ["carlucci", "promptday", "batech", "copywriting"].map((id) => ({ id, ...t.portfolio.cases[id] }));
+  const caseLayout = { carlucci: " wide", puntdevista: "", skills: "", promptday: "", batech: "", copywriting: " wide flip" };
+  const cases = ["carlucci", "puntdevista", "skills", "promptday", "batech", "copywriting"].map((id) => ({ id, ...t.portfolio.cases[id] }));
 
   const navProps = { onGoHome: goHome, t, lang, setLang };
 
   if (page === "carlucci") return (<><NavBar {...navProps}/><main id="contenido" tabIndex={-1}><CaseCarlucci t={t.caseCarlucci}/></main><Footer/></>);
+  if (page === "puntdevista") return (<><NavBar {...navProps}/><main id="contenido" tabIndex={-1}><CasePuntDeVista t={t.casePuntDeVista}/></main><Footer/></>);
+  if (page === "skills") return (<><NavBar {...navProps}/><main id="contenido" tabIndex={-1}><CaseSkills t={t.caseSkills}/></main><Footer/></>);
   if (page === "copywriting") return (<><NavBar {...navProps}/><main id="contenido" tabIndex={-1}><CaseCopywriting t={t.caseCopywriting}/></main><Footer/></>);
   if (page === "batech") return (<><NavBar {...navProps}/><main id="contenido" tabIndex={-1}><CaseBatech t={t.caseBatech}/></main><Footer/></>);
   if (page === "promptday") return (<><NavBar {...navProps}/><main id="contenido" tabIndex={-1}><CasePromptDay t={t.casePromptday}/></main><Footer/></>);
